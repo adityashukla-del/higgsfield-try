@@ -1,0 +1,106 @@
+{
+  "workflow": "highMD-flow",
+  "project": "60% mechanical keyboard kinetic reel",
+  "style": "black/yellow brutalist, hyperkinetic, rock-shatter impact energy, graffiti typography",
+  "duration": 15,
+  "aspect_ratio": "16:9",
+  "resolution": "1080p",
+  "model": "seedance_2_0",
+  "stages": [
+    {
+      "stage": "A — Foundation moodboard",
+      "tool": "higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "prompt": "behance / dribbble style design, 2026 motion design vibe. 4 DIFFERENT motion design styles in a 2x2 grid. HIGH MOTION mode: CGI commercial register, kinetic energy, peak-action. Subject: 60% mechanical keyboard, tech accessory, premium desk gadget.",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "job_id": "1ceaf3f8-da74-4916-bfc2-71f12224862d",
+      "picked_frame": "TOP-LEFT (black/yellow brutalist with shattered rock debris)",
+      "credit_cost": 7
+    },
+    {
+      "stage": "B — 6-panel storyboard",
+      "tool": "higgsfield_enhancer (flow: highMD-board) + higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "foundation_source": "moodboard-pick",
+      "foundation_position": "TOP-LEFT",
+      "panels": [
+        {
+          "id": "P01",
+          "time": "0.0–2.5s",
+          "content": "CRASH-OUT REVEAL: keyboard bursts through cracked stone + yellow paint blast",
+          "text": "IMPACT MODE",
+          "camera": "CRASH-OUT REVEAL → VERTIGO PULL"
+        },
+        {
+          "id": "P02",
+          "time": "2.5–5.0s",
+          "content": "SHATTER PUSH-THROUGH: underside/side profile inside fractured rock cavity",
+          "text": null,
+          "camera": "DROP-DIVE PAST → HYPERKINETIC ORBITAL SWEEP"
+        },
+        {
+          "id": "P03",
+          "time": "5.0–7.5s",
+          "content": "Extreme macro: ESC key + switch cluster with yellow shockwave splatter",
+          "text": "PRESS. BREAK.",
+          "camera": "MATCH-FRAME SWING → SHATTER PUSH-THROUGH"
+        },
+        {
+          "id": "P04",
+          "time": "7.5–10.0s",
+          "content": "DROP-DIVE PAST: top-down plunge as keyboard rockets through debris storm",
+          "text": null,
+          "camera": "WHIP-PAN SMEAR → VERTIGO PULL"
+        },
+        {
+          "id": "P05",
+          "time": "10.0–12.5s",
+          "content": "HYPERKINETIC ORBITAL SWEEP: 3/4 hero view with graffiti arc rings",
+          "text": "STAY SHARP.",
+          "camera": "HYPERKINETIC ORBITAL SWEEP → CRASH-OUT REVEAL"
+        },
+        {
+          "id": "P06",
+          "time": "12.5–15.0s",
+          "content": "VERTIGO PULL: final hero keyboard centered, impact crown debris frame",
+          "text": null,
+          "camera": "SHATTER PUSH-THROUGH → micro-stutter settle, tail freeze"
+        }
+      ],
+      "palette_lock": ["#0B0B0D", "#E6D100", "#EDEDED"],
+      "job_id": "b9959b3d-b5a5-4ea0-bb91-695a31f132ed",
+      "credit_cost": 7
+    },
+    {
+      "stage": "C — Seedance video variants",
+      "tool": "higgsfield_enhancer (flow: highMD-clip) + higgsfield_generate_video",
+      "model": "seedance_2_0",
+      "variant_count": 2,
+      "transitions": [
+        "DRAMATIC COLLAPSE (P01→P02)",
+        "DRAMATIC LIGHT SWEEP (P02→P03)",
+        "DRAMATIC OBJECT MORPH (P03→P04)",
+        "DRAMATIC PARTICLE DISSOLVE (P04→P05)",
+        "DRAMATIC UNFURL (P05→P06)"
+      ],
+      "audio": "SFX-only: bass impacts, rock/glass clinks, whooshes, low rumble, particle hiss. No music, no voiceover.",
+      "job_ids": [
+        "c23cb82b-94fb-4624-9434-3af19b725434",
+        "c359e5a4-0071-4513-8678-6965fef0fa65"
+      ],
+      "credit_cost_per_variant": 135,
+      "total_stage_credits": 270
+    }
+  ],
+  "total_credits": 284,
+  "hard_rules_applied": [
+    "HR-2 MIN-TEXT: all on-screen text ≥ headline cap-height",
+    "HR-3 REALISM BAN: no photoreal humans",
+    "HR-5 Named camera moves per shot",
+    "HR-6 Match-cut morphs between shots (no cross-fades)",
+    "HR-9 Strict 3-color palette lock",
+    "HR-10 Tail freeze on final 1.3s"
+  ],
+  "status": "rendering (Stage C in progress)"
+}

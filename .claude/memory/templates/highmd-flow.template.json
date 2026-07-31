@@ -1,0 +1,104 @@
+{
+  "_readme": "highMD-flow skeleton. Replace <ANGLE_BRACKET> slots. Grammar and closed vocabularies are documented in ../highmd-flow.md — do not invent camera moves or transition types.",
+  "workflow": "highMD-flow",
+  "project": "<PRODUCT> <FORMAT, e.g. kinetic reel>",
+  "style": "<palette/design-school>, <energy register>, <signature physical gimmick>, <typography school>",
+  "duration": 15,
+  "aspect_ratio": "16:9",
+  "resolution": "1080p",
+  "model": "seedance_2_0",
+  "stages": [
+    {
+      "stage": "A — Foundation moodboard",
+      "tool": "higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "prompt": "behance / dribbble style design, 2026 motion design vibe. 4 DIFFERENT motion design styles in a 2x2 grid. HIGH MOTION mode: CGI commercial register, kinetic energy, peak-action. Subject: <EXACT PRODUCT>, <CATEGORY>, <ASPIRATIONAL CATEGORY>.",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "job_id": null,
+      "picked_frame": "<QUADRANT> (<prose description of the picked style>)",
+      "credit_cost": 7
+    },
+    {
+      "stage": "B — 6-panel storyboard",
+      "tool": "higgsfield_enhancer (flow: highMD-board) + higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "foundation_source": "moodboard-pick",
+      "foundation_position": "<QUADRANT>",
+      "panels": [
+        {
+          "id": "P01",
+          "time": "0.0–2.5s",
+          "content": "REVEAL: <product arrives through the gimmick>",
+          "text": "<MODE LABEL, ≤2 WORDS>",
+          "camera": "CRASH-OUT REVEAL → VERTIGO PULL"
+        },
+        {
+          "id": "P02",
+          "time": "2.5–5.0s",
+          "content": "ANATOMY: underside / side profile inside <gimmick>",
+          "text": null,
+          "camera": "DROP-DIVE PAST → HYPERKINETIC ORBITAL SWEEP"
+        },
+        {
+          "id": "P03",
+          "time": "5.0–7.5s",
+          "content": "Extreme macro: <hero detail> with <accent-colour> effect",
+          "text": "<IMPERATIVE. CLIPPED.>",
+          "camera": "MATCH-FRAME SWING → SHATTER PUSH-THROUGH"
+        },
+        {
+          "id": "P04",
+          "time": "7.5–10.0s",
+          "content": "PLUNGE: top-down as <product> moves through <debris/medium>",
+          "text": null,
+          "camera": "WHIP-PAN SMEAR → VERTIGO PULL"
+        },
+        {
+          "id": "P05",
+          "time": "10.0–12.5s",
+          "content": "3/4 hero view with <graphic overlay motif>",
+          "text": "<TAGLINE.>",
+          "camera": "HYPERKINETIC ORBITAL SWEEP → CRASH-OUT REVEAL"
+        },
+        {
+          "id": "P06",
+          "time": "12.5–15.0s",
+          "content": "Final hero centered, <gimmick> framing the product",
+          "text": null,
+          "camera": "SHATTER PUSH-THROUGH → micro-stutter settle, tail freeze"
+        }
+      ],
+      "palette_lock": ["<#INK>", "<#ACCENT>", "<#PAPER>"],
+      "job_id": null,
+      "credit_cost": 7
+    },
+    {
+      "stage": "C — Seedance video variants",
+      "tool": "higgsfield_enhancer (flow: highMD-clip) + higgsfield_generate_video",
+      "model": "seedance_2_0",
+      "variant_count": 2,
+      "transitions": [
+        "DRAMATIC COLLAPSE (P01→P02)",
+        "DRAMATIC LIGHT SWEEP (P02→P03)",
+        "DRAMATIC OBJECT MORPH (P03→P04)",
+        "DRAMATIC PARTICLE DISSOLVE (P04→P05)",
+        "DRAMATIC UNFURL (P05→P06)"
+      ],
+      "audio": "SFX-only: <4-5 sfx drawn from the gimmick>. No music, no voiceover.",
+      "job_ids": [],
+      "credit_cost_per_variant": 135,
+      "total_stage_credits": 270
+    }
+  ],
+  "total_credits": 284,
+  "hard_rules_applied": [
+    "HR-2 MIN-TEXT: all on-screen text ≥ headline cap-height",
+    "HR-3 REALISM BAN: no photoreal humans",
+    "HR-5 Named camera moves per shot",
+    "HR-6 Match-cut morphs between shots (no cross-fades)",
+    "HR-9 Strict 3-color palette lock",
+    "HR-10 Tail freeze on final 1.3s"
+  ],
+  "status": "planned"
+}
