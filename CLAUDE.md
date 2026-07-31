@@ -25,3 +25,25 @@ Non-negotiables when running it:
 - Exactly 3 palette hexes, 6 panels, `panels - 1` transitions, on-screen text on
   P01/P03/P05 only.
 - SFX-only audio, stated as a positive list plus `No music, no voiceover.`
+
+## editorial-flow
+
+Sibling pipeline for **Indian editorial jewellery** reels — `gpt_image_2` for the moodboard
+and board, **Gemini Omni Flash reference-to-video** for the clip. Same 3-stage gate
+architecture as highMD-flow, inverted temperament, different Stage C contract. Read
+**`.claude/memory/editorial-flow.md`** (+ `templates/editorial-flow.template.json`) whenever
+a request involves editorial jewellery, omni flash, reference-to-video, or Indian
+campaign-stills styling.
+
+Non-negotiables:
+
+- **10s / 4 panels × 2.5s / 3 transitions.** Omni Flash caps at 10s; 6 panels would mean
+  1.67s holds, which kills the slow-cinema read.
+- Stage B emits **individual per-panel stills**, not just a 4-up grid — those stills *are*
+  Stage C's role-tagged references. Omni Flash requires ≥1 reference and cannot read a grid
+  as four shots.
+- Set `duration: 10` explicitly; the endpoint defaults to 8s.
+- 720p and 9:16/16:9 only. Audio is generated natively — no separate audio pass.
+- Editorial camera vocabulary only; the highMD kinetic set (`CRASH-OUT REVEAL`,
+  `SHATTER PUSH-THROUGH`, …) is banned here.
+- Cost inverts: video is ~$2.60, not 95% of budget. Gates exist for style control, not economy.

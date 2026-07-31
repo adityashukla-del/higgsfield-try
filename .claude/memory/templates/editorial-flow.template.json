@@ -1,0 +1,104 @@
+{
+  "_readme": "editorial-flow skeleton (Indian editorial jewellery, gpt_image_2 + Gemini Omni Flash reference-to-video). Replace <ANGLE_BRACKET> slots. Grammar, closed camera/transition vocabularies and hard rules are in ../editorial-flow.md — do not invent camera moves, and do not reuse the highMD kinetic set.",
+  "workflow": "editorial-flow",
+  "project": "<COLLECTION> Indian editorial jewellery reel",
+  "style": "<palette/design-school>, slow-cinema restraint, <signature material behaviour>, <typography school + Devanagari counterpart>",
+  "light_lock": "<ONE named light, e.g. single-window north light on lime plaster>",
+  "ground_lock": "<ONE named surface, e.g. aged brass tray>",
+  "duration": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "stages": [
+    {
+      "stage": "A — Foundation moodboard",
+      "tool": "higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "prompt": "editorial campaign photography, 2026 luxury print vibe. 4 DIFFERENT editorial treatments in a 2x2 grid. SLOW EDITORIAL mode: campaign stills register, restraint, negative space, single-source light. Subject: <EXACT PIECE>, <CATEGORY>, <ASPIRATIONAL CATEGORY>.",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "job_id": null,
+      "picked_frame": "<QUADRANT> (<prose description of the picked treatment>)",
+      "credit_cost": 7
+    },
+    {
+      "stage": "B — 4-panel board + per-panel stills",
+      "tool": "higgsfield_enhancer (flow: editorial-board) + higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "foundation_source": "moodboard-pick",
+      "foundation_position": "<QUADRANT>",
+      "outputs": {
+        "B1_contact_sheet": "4-up board, for human approval",
+        "B2_panel_stills": "4 standalone stills at delivery aspect — these ARE Stage C's references"
+      },
+      "panels": [
+        {
+          "id": "E01",
+          "time": "0.0–2.5s",
+          "content": "STILL-LIFE ESTABLISH: <piece> on <ground_lock>, wide negative space, no body. Flaw: <authored imperfection>",
+          "text": "<COLLECTION NOUN>",
+          "camera": "SLOW PUSH-IN → RACK-FOCUS REVEAL"
+        },
+        {
+          "id": "E02",
+          "time": "2.5–5.0s",
+          "content": "EXTREME MACRO: <stone/setting/facet> — the material-behaviour beat, <light_lock> crawling across it. Flaw: <unpolished facet / dust>",
+          "text": null,
+          "camera": "CREEPING MACRO DRIFT → LATERAL DOLLY GLIDE"
+        },
+        {
+          "id": "E03",
+          "time": "5.0–7.5s",
+          "content": "ON-BODY CROP: <neck/ear/wrist/hands> wearing <piece>, scale cue. HR-3b: 3/4 turn or crop at brow, no sustained full-frontal face. Flaw: <loose thread / asymmetric drape>",
+          "text": "<2–4 WORDS>",
+          "camera": "SKIN-GRAZE TRACK → TILT-DOWN SETTLE"
+        },
+        {
+          "id": "E04",
+          "time": "7.5–10.0s",
+          "content": "FINAL CENTERED STILL: <piece> resolved, symmetric, <ground_lock> framing. Flaw: <slight asymmetry>",
+          "text": null,
+          "camera": "BREATH HOLD → tail freeze"
+        }
+      ],
+      "palette_lock": ["<#INK>", "<#ACCENT_METAL>", "<#GROUND>"],
+      "job_ids": [],
+      "credit_cost": 35
+    },
+    {
+      "stage": "C — Omni Flash reference-to-video",
+      "endpoint": "google/gemini-omni-flash/reference-to-video",
+      "duration": 10,
+      "aspect_ratio": "9:16",
+      "resolution": "720p",
+      "references": [
+        { "role": "shot_1", "source": "B2/E01.png" },
+        { "role": "shot_2", "source": "B2/E02.png" },
+        { "role": "shot_3", "source": "B2/E03.png" },
+        { "role": "shot_4", "source": "B2/E04.png" }
+      ],
+      "transitions": [
+        "EDITORIAL MATCH-ON-FORM (E01→E02)",
+        "CAUSTIC WIPE (E02→E03)",
+        "NEGATIVE-SPACE SLIDE (E03→E04)"
+      ],
+      "audio": "Sparse diegetic only: <3-4 sounds drawn from the material behaviour>. No percussion, no voiceover, no stock cinematic riser.",
+      "variant_count": 2,
+      "response_ids": [],
+      "est_cost_usd": 2.6
+    }
+  ],
+  "cost": { "higgsfield_credits": 42, "usd": 2.6 },
+  "hard_rules_applied": [
+    "HR-1 ONE-LIGHT LOCK: single named light source and one ground across all panels",
+    "HR-2 MIN-TEXT: all on-screen text ≥ headline cap-height",
+    "HR-3b CROP-FORWARD HUMAN: photoreal skin ok, no sustained full-frontal face",
+    "HR-4 CRAFT-TRUTH: physically buildable settings, cuts and clasps",
+    "HR-5 Named camera moves per shot",
+    "HR-6 Match-cut morphs between shots (no cross-fades)",
+    "HR-7 IMPERFECTION QUOTA: ≥1 authored flaw per panel",
+    "HR-8 NO STOCK-AI TELLS: no flare bloom, orange-teal, plastic skin, petal-fall, diya shorthand",
+    "HR-9 Strict 3-color palette lock",
+    "HR-10 Tail freeze on final 1.3s"
+  ],
+  "status": "planned"
+}

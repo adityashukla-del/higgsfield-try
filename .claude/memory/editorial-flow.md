@@ -1,0 +1,195 @@
+# editorial-flow — Indian editorial jewellery, prompting model
+
+Sibling of `highmd-flow.md`. Same 3-stage gate architecture, inverted temperament, and
+**a different Stage C contract** because Gemini Omni Flash is reference-driven, not
+storyboard-driven.
+
+Brief that governs every choice below: **must not look realistic — must feel realistic.**
+Authored, art-directed, unmistakably a shoot. Not photoreal literalism, not CGI plastic.
+
+---
+
+## 0. Job envelope
+
+| Field | Value | Why |
+|---|---|---|
+| `workflow` | `editorial-flow` | |
+| `project` | `<COLLECTION> Indian editorial jewellery reel` | |
+| `style` | 4-slot string, see below | |
+| `duration` | **10** | Omni Flash hard ceiling |
+| `panels` | **4 × 2.5s** | see §2 — 6 panels would mean 1.67s holds, fatal to slow-cinema |
+| `aspect_ratio` | **9:16** default, `16:9` alt | Omni Flash supports only these two |
+| `resolution` | **720p** | Omni Flash ceiling — see §6 caveat |
+| `image_model` | `gpt_image_2` | Stages A + B |
+| `video_model` | `google/gemini-omni-flash/reference-to-video` | Stage C |
+
+### `style` grammar — same 4 slots, editorial register
+
+    <palette/design-school>, <energy register>, <signature material behaviour>, <typography school>
+
+Reference instantiation:
+
+    warm bone/oxblood/antique-gold editorial, slow-cinema restraint,
+    caustic light crawling across polki facets, thin didone serif with Devanagari counterpart
+
+Slot 3 is load-bearing, as in highMD — but where highMD used a **violence gimmick**
+(shattering rock), editorial uses a **material behaviour**: how light refracts through an
+uncut stone, how a chandbali swings and settles, how a kundan setting holds shadow. Same
+job (unifying every panel into one film), opposite temperament.
+
+### Indian specificity — mandatory, not decorative
+
+Name real things. Generic "gold jewellery" produces the beige-Western-studio default;
+Diwali-diya-marigold-everything produces the other cliché. Draw from:
+
+- **Pieces:** kundan, polki, jadau, meenakari, temple gold, chandbali, maang tikka,
+  haath phool, kamarbandh, nath, vanki, jhumka.
+- **Textile grounds:** banarasi silk, chanderi, raw khadi, tussar, bandhani — as surface
+  and drape, not costume parade.
+- **Light:** harsh vertical Indian noon, jaali-screen cast shadow, brass-lamp warmth,
+  monsoon overcast diffusion, single-window north light on lime plaster.
+- **Surfaces:** lime-plaster wall, aged brass tray, terrazzo, red-oxide floor, marble jali.
+
+Pick **one** light and **one** ground for the whole reel. Mixing them is the single
+fastest way to lose the "one shoot" read.
+
+---
+
+## 1. Stage A — Foundation moodboard  (`gpt_image_2`, 3:2, 2k)
+
+Unchanged in function: **generate 4 candidate styles, human picks a quadrant.** `style`
+gets written *after* this, from the pick. Prompt is 4 fixed sentences; only sentence 4
+varies. Sentence 3 is where the register flips from highMD:
+
+1. `editorial campaign photography, 2026 luxury print vibe.`
+2. `4 DIFFERENT editorial treatments in a 2x2 grid.`
+3. `SLOW EDITORIAL mode: campaign stills register, restraint, negative space, single-source light.`
+4. `Subject: <EXACT PIECE>, <CATEGORY>, <ASPIRATIONAL CATEGORY>.`
+   — three widening rings, e.g. `polki chandbali earrings, bridal heritage jewellery, museum-grade Indian craft.`
+
+Record the pick as position **plus prose** — Stage B reads the prose, not the position.
+
+## 2. Stage B — 4-panel board **+ per-panel stills**  (`gpt_image_2`)
+
+Two outputs now, and this is the architectural change from highMD:
+
+- **B1 — contact sheet:** the 4-panel board as one image, for human approval. Same as
+  highMD's role.
+- **B2 — four individual stills**, one per panel, each rendered standalone at delivery
+  aspect. **These are Stage C's reference images.** Omni Flash accepts up to 10 refs with
+  inline role tags and *requires at least one* — it cannot read a 4-up grid as four shots.
+  Skipping B2 is the main way this flow fails.
+
+`duration / 4` = 2.5s panels, contiguous: `0.0–2.5`, `2.5–5.0`, `5.0–7.5`, `7.5–10.0`.
+
+Panel keys are unchanged from highMD (`id`, `time`, `content`, `text`, `camera`).
+
+### Panel rhythm — jewellery leads with the macro
+
+| Panel | Function | Text? |
+|---|---|---|
+| E01 | **Still-life establish** — piece on the chosen ground, negative space, no body | ✅ collection word |
+| E02 | **Extreme macro** — stone / setting / facet, the material behaviour beat | ❌ |
+| E03 | **On-body crop** — neck, ear, wrist, hands; scale cue (see HR-3b) | ✅ 2–4 words |
+| E04 | **Final centered still** — symmetric, the piece resolved, hold into freeze | ❌ |
+
+Text on **E01 and E03 only** — preserves highMD's on/off cadence at the shorter length.
+Editorial copy is a noun or a short phrase (`KUNDAN`, `WORN, NOT DISPLAYED`), never an
+imperative bark, never a feature claim, never a price.
+
+`palette_lock`: exactly 3 hexes. Ink / accent-metal / ground.
+
+### Camera vocabulary — closed set, replaces highMD's entirely
+
+    SLOW PUSH-IN              CREEPING MACRO DRIFT       RACK-FOCUS REVEAL
+    LATERAL DOLLY GLIDE       TILT-DOWN SETTLE           PARALLAX ORBIT (quarter-speed)
+    BREATH HOLD               SKIN-GRAZE TRACK           tail freeze
+
+Chaining discipline is inherited: every panel is `X → Y`, and Y recirculates as a later
+panel's X so the reel reads as one continuous camera. E04 ends `BREATH HOLD → tail freeze`.
+`CRASH-OUT REVEAL`, `SHATTER PUSH-THROUGH`, `WHIP-PAN SMEAR` and the rest of the highMD
+set are **banned here** — they read as ad-tech, not editorial.
+
+## 3. Stage C — Omni Flash reference-to-video
+
+Endpoint `google/gemini-omni-flash/reference-to-video`. Verified capabilities:
+duration 3–10s (default 8 — **must be set explicitly to 10**), 720p, 16:9 or 9:16, up to
+10 reference images with inline role tags, accepts audio and video refs too, and returns
+**native synchronised audio** in the delivered file.
+
+- **Refs:** the four B2 stills, role-tagged in shot order. Add a fifth ref only for a
+  material/texture swatch if the ground needs locking.
+- **Transitions:** `panels − 1` = **3**, still match cuts, never fades (HR-6):
+
+      EDITORIAL MATCH-ON-FORM   (E01→E02)
+      CAUSTIC WIPE              (E02→E03)
+      NEGATIVE-SPACE SLIDE      (E03→E04)
+
+  Reserve `TEXTURE MORPH` and `FABRIC OCCLUSION` as substitutes if a seam fights.
+- **Audio:** no separate pass — Omni Flash generates it. Brief it the highMD way, positive
+  list then explicit bans: `Sparse diegetic only: metal-on-metal chain settle, silk
+  friction, distant room tone, one low tanpura swell under E04. No percussion, no
+  voiceover, no stock cinematic riser.`
+- **Variants:** 2.
+
+---
+
+## 4. Hard rules
+
+Carried over from highMD: **HR-2, HR-5, HR-6, HR-9, HR-10.** highMD's HR-1/4/7/8 were
+never observed in that run, so the numbers below are **authored for this flow**, not
+recovered — treat them as editorial-flow's own.
+
+| id | rule | enforced where |
+|---|---|---|
+| HR-1 | **ONE-LIGHT LOCK** — a single named light source and one ground for all 4 panels | `style`, every `content` |
+| HR-2 | MIN-TEXT — on-screen text ≥ headline cap-height | panel `text` |
+| HR-3b | **CROP-FORWARD HUMAN** (replaces highMD's HR-3 realism ban, which an on-body shoot cannot satisfy) — photoreal skin permitted; **no sustained full-frontal face**. 3/4 turn, crop at the brow, or gaze down/away. Hands and neck are the heroes. | E03 |
+| HR-4 | **CRAFT-TRUTH** — settings, stone cuts and clasps must be physically buildable; no floating stones, no impossible symmetry, no invented technique | E02, E04 |
+| HR-5 | Named camera moves per shot, from the §2 closed set | panel `camera` |
+| HR-6 | Match-cut morphs between shots, no cross-fades | Stage C `transitions` |
+| HR-7 | **IMPERFECTION QUOTA** — every panel carries ≥1 authored flaw: dust on the ground, a loose thread, an unpolished facet, slight asymmetry in drape. This is what makes it *feel* real | every `content` |
+| HR-8 | **NO STOCK-AI TELLS** — ban: lens flare bloom, orange-teal grade, glossy plastic skin, over-symmetric bokeh balls, gratuitous petal/particle fall, marigold-and-diya shorthand | negative direction, all stages |
+| HR-9 | Strict 3-colour palette lock | `palette_lock` |
+| HR-10 | Tail freeze on final 1.3s | E04 `camera` |
+
+HR-1, HR-4, HR-7 and HR-8 are the four doing the "feel real, don't look real" work.
+HR-7 and HR-8 are a matched pair — add authored imperfection, subtract machine gloss.
+
+## 5. Cost model
+
+Omni Flash bills in **dollars per second**, not Higgsfield credits — the highMD credit
+table does not apply.
+
+    Stage A  gpt_image_2 moodboard        7 credits
+    Stage B  board + 4 stills          ~5 × 7 = 35 credits  (contact sheet + 4 standalone)
+    Stage C  2 variants × 10s × ~$0.13/s      ≈ $2.60
+    ----------------------------------------------------
+    ≈ 42 Higgsfield credits + ≈ $2.60
+
+Note the inversion: in highMD, video was ~95% of cost, which is what justified the cheap
+gates. Here video is nearly free, so **the gates now exist purely for style control, not
+economy** — but they still exist, because Omni Flash *requires* a reference image and its
+output is only as art-directed as B2.
+
+## 6. Known caveats
+
+- **720p ceiling.** Below highMD's 1080p, and jewellery macro is exactly where resolution
+  shows. Mitigations: shoot 9:16 so the pixel budget goes to the vertical, keep E02's
+  subject large in frame, and plan an upscale pass if print/OOH is downstream.
+- **Duration default is 8s** — set `duration: 10` explicitly or lose a panel.
+- **Cost figure is ~$0.13/s from third-party pricing pages**, and fal's live rate plus
+  input-token billing may differ. Confirm before a large batch.
+- I could not load fal's API schema page directly (HTTP 429), so exact parameter *names*
+  (`reference_images` vs `image_urls`, tag syntax, whether `negative_prompt`/`seed` exist)
+  are unconfirmed. Read the endpoint's own API docs before the first call.
+
+## 7. Run order
+
+1. Stage A → 4 quadrants → **human picks**.
+2. Write `style` (4 slots) + `palette_lock` (3 hexes) from the pick. Fix one light, one ground.
+3. Stage B → contact sheet for approval → **then** the 4 standalone stills.
+4. Stage C → 4 role-tagged refs, `duration: 10`, 3 match cuts, diegetic audio brief, 2 variants.
+5. Log endpoint response ids and actual billed cost.
+
+Skeleton: `templates/editorial-flow.template.json`.
