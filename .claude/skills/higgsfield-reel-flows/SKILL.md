@@ -1,12 +1,12 @@
 ---
 name: higgsfield-reel-flows
-description: Run gated 3-stage AI product-reel pipelines on Higgsfield — moodboard → storyboard → video, with closed camera-move and transition vocabularies, palette locks, and hard rules. Two variants: highMD-flow for hyperkinetic product reels (Seedance, 15s, 6 panels) and editorial-flow for Indian editorial jewellery (gpt_image_2 + Gemini Omni Flash reference-to-video, 10s, 4 panels). Use this skill whenever the user wants a product reel, kinetic or editorial video, jewellery campaign film, moodboard or storyboard for a video, or mentions highMD-flow, highMD-board, highMD-clip, editorial-flow, Seedance, omni flash, reference-to-video, palette_lock, DRAMATIC transitions, named camera moves, or a 4/6-panel storyboard — even if they only paste a product image and say "make a reel" or name a collection. Also use it when reviewing, costing, or debugging an existing run's JSON.
+description: Run gated 3-stage AI product-reel pipelines on Higgsfield — moodboard → storyboard → video, with closed camera-move and transition vocabularies, palette locks, and hard rules. Three variants: highMD-flow for hyperkinetic product reels (Seedance, 15s, 6 panels), editorial-flow for Indian editorial jewellery (gpt_image_2 + Gemini Omni Flash reference-to-video, 10s, 4 panels), and adcreative-flow for performance ad creative (20s, 7 beats, hook-first, CTA, testable hook variants). Use this skill whenever the user wants a product reel, kinetic or editorial video, jewellery campaign film, Meta or performance ad creative, moodboard or storyboard for a video, or mentions highMD-flow, highMD-board, highMD-clip, editorial-flow, adcreative-flow, Seedance, omni flash, reference-to-video, palette_lock, DRAMATIC transitions, named camera moves, hook rate, CTA, safe zones, or a 4/6/7-panel storyboard — even if they only paste a product image and say "make a reel" or name a collection. Also use it when reviewing, costing, or debugging an existing run's JSON.
 ---
 
 # Higgsfield reel flows
 
-Two sibling pipelines that share one architecture: **spend a little to lock style, then
-spend the rest to render it.** Both go moodboard → storyboard → video, with a human pick
+Three sibling pipelines that share one architecture: **spend a little to lock style, then
+spend the rest to render it.** All three go moodboard → storyboard → video, with a human pick
 in the middle. Everything below is the shared model; the per-flow grammar and vocabularies
 live in `references/`.
 
@@ -16,8 +16,15 @@ live in `references/`.
 |---|---|---|
 | Kinetic/hype product reel, tech or gadget, impact energy, "make it pop", Seedance, 15s, 6 panels, `DRAMATIC` transitions | **highMD-flow** | `references/highmd-flow.md` |
 | Jewellery, editorial, campaign stills, Indian/bridal, slow and quiet, omni flash, reference-to-video, 10s | **editorial-flow** | `references/editorial-flow.md` |
+| Paid/performance ad creative, Meta or Reels ads, hook, CTA, offer or price on screen, A/B or variant testing, 20s, 7 beats | **adcreative-flow** | `references/adcreative-flow.md` |
 
-Read the matching reference **before writing any prompt text.** Both flows depend on closed
+**Register beats flow name.** If the ask says "ad creative", "performance", "Meta", "CTA" or
+"hook", route to adcreative-flow even when the user names one of the other two — the sibling
+flows open on restraint or on a build-up, and neither opening survives a feed. A brand film
+and an ad creative are different deliverables, and only one of them asks for the sale. Say so
+once and route accordingly rather than producing a beautiful reel that converts nothing.
+
+Read the matching reference **before writing any prompt text.** All three flows depend on closed
 vocabularies you cannot reconstruct from memory, and the two sets are mutually banned —
 using highMD's `CRASH-OUT REVEAL` in an editorial jewellery reel is the single most common
 way these runs come out wrong.
@@ -126,6 +133,7 @@ skeletons already encode the panel counts, the transition lists, and the HR audi
 
 - `assets/highmd-flow.template.json`
 - `assets/editorial-flow.template.json`
+- `assets/adcreative-flow.template.json`
 - `assets/examples/highmd-keyboard-reel.json` — a real completed highMD run, useful for
   seeing how filled-in `content` and `camera` values actually read.
 

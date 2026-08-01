@@ -1,0 +1,266 @@
+{
+  "_readme": "adcreative-flow instantiated for the Zinora Rakhi necklace, reusing the locked persona and product anchor from the editorial run in ../. PLANNED — nothing in Stage B/C has been rendered yet.",
+
+  "workflow": "adcreative-flow",
+  "project": "Zinora Rakhi necklace set — Meta ad creative",
+  "objective": "conversions",
+  "funnel_stage": "cold",
+  "platform": ["meta_reels", "meta_feed", "stories"],
+
+  "style": "warm lime-plaster / ivory / gold-plate contemporary minimal, affectionate domestic realism, low afternoon sun raking across bright-cut ruby stones, clean grotesque overlay with Devanagari counterpart",
+  "light_lock": "single warm low late-afternoon sun from camera left, honey-coloured, long soft leaf shadows",
+  "ground_lock": "warm lime-plaster wall with raw cotton cloth",
+  "duration": 20,
+  "aspect_ratio": "9:16",
+  "deliverable_ratios": ["9:16", "4:5", "1:1"],
+  "resolution": "1080p",
+  "image_model": "gpt_image_2",
+  "video_model": "TBD — see blockers[0]",
+
+  "offer": {
+    "product": "Zinora Jewels Traditional Gold-Plated Necklace Set with Earrings",
+    "construction": "Fine gold-plated chain of small oval gold links alternating with tiny round white pearls and small pale bezel-set stones, carrying ONE round flat medallion about a thumbnail wide, densely set with small deep ruby-red stones in concentric rings around a larger ruby-red teardrop, scalloped gold edge, ONE white pearl drop beneath. Matching ruby-red cluster earrings with one pearl drop each. Gold-plated brass, bright-cut synthetic stones, faux pearls. NOT a wide ruby collar, NOT kundan, NOT uncut polki.",
+    "price": "Rs.549",
+    "mrp": "Rs.999",
+    "hook_promise": "A Rakhi gift she will actually wear — not another box of sweets.",
+    "cta": "SHOP NOW",
+    "landing": "https://zinorajewels.com/Traditional-Gold-Plated-Necklace-Set-with-Earrings/catalogue/bB9kRoo_/bcZPtpBT"
+  },
+
+  "audience": {
+    "who": "The BROTHER, 25-40, buying for his sister. He is the buyer; she is the wearer. The creative must sell to him while making her the emotional subject.",
+    "trigger": "Raksha Bandhan is close and he has not bought anything. Default fallback is sweets or cash, both of which he knows are lazy.",
+    "objection": "At Rs.549 he assumes it will look cheap in person and she will never wear it twice. This is the single reason he scrolls past, and it is what A04 exists to answer."
+  },
+
+  "camera_vocabulary": {
+    "borrowed_from": "editorial-flow.md §2",
+    "why": "Jewellery, warm domestic register. Per adcreative-flow §2 this flow defines no set of its own. The highMD kinetic set stays banned.",
+    "moves_in_use": ["SLOW PUSH-IN", "CREEPING MACRO DRIFT", "RACK-FOCUS REVEAL", "LATERAL DOLLY GLIDE", "SKIN-GRAZE TRACK", "TILT-DOWN SETTLE", "BREATH HOLD", "tail freeze"],
+    "recirculation": "8 distinct moves across 14 slots; SLOW PUSH-IN x3, RACK-FOCUS REVEAL x3, CREEPING MACRO DRIFT x2. Three true handoffs: A01->A02, A03->A04, A05->A06."
+  },
+
+  "variant_axis": {
+    "variable": "hook (A01 only)",
+    "held_constant": ["A02-A07 byte-identical", "palette_lock", "audio bed", "character", "light lock"],
+    "variants": [
+      {
+        "id": "v1",
+        "hook_type": "problem, stated visually (§3.2)",
+        "hook": "A man's hands hovering over a shelf of identical sweet boxes, not picking one up.",
+        "text": "NOT SWEETS. AGAIN."
+      },
+      {
+        "id": "v2",
+        "hook_type": "face + reaction (§3.1)",
+        "hook": "Hard cut straight into her face mid-delight, already reacting, no build-up.",
+        "text": "THAT FACE."
+      },
+      {
+        "id": "v3",
+        "hook_type": "offer, stated flat (§3.4)",
+        "hook": "The box snapping open on the medallion, low sun catching the ruby stones.",
+        "text": "RS.549."
+      }
+    ],
+    "_rationale": "Three different hook TYPES rather than three phrasings of one, so the test returns information about the audience and not just about copy. v1 targets the objection-free lazy-gift guilt, v2 targets emotional payoff, v3 targets price-led intent."
+  },
+
+  "stages": [
+    {
+      "stage": "A — Foundation moodboard",
+      "status": "REUSED — no new spend",
+      "source": "../stage-a/moodboard_rakhi.png",
+      "url": "https://v3b.fal.media/files/b/0aa4946c/loiY-cfedB4f7JeveD6f5_JxOR9qKC.png",
+      "picked_frame": "BOTTOM-RIGHT (warmest afternoon light, fullest genuine smile, cleanest neckline read)",
+      "cost": 0.0
+    },
+    {
+      "stage": "Character sheet",
+      "status": "REUSED — no new spend, per adcreative-flow §8 (casting amortises across a campaign)",
+      "source": "../character/character-sheet.png",
+      "url": "https://v3b.fal.media/files/b/0aa4940a/5XmzrUx5N15KTRFUEFXR__uNpOFZQn.png",
+      "cost": 0.0
+    },
+    {
+      "stage": "B — 7 beat stills",
+      "endpoint": "openai/gpt-image-2/edit",
+      "image_size": "portrait_16_9",
+      "quality": "high",
+      "anchors": [
+        "moodboard bottom-right quadrant — style and light",
+        "../character/character-sheet.png — identity ONLY, carries no product (AR-12)",
+        "../product/listing.jpg — product ONLY (AR-11)"
+      ],
+      "panels": [
+        {
+          "id": "A01",
+          "time": "0.0–1.5s",
+          "function": "HOOK",
+          "content": "PER VARIANT — see variant_axis. Whichever variant, the subject is at full strength in frame one with no build-up.",
+          "text": "PER VARIANT",
+          "text_role": "hook",
+          "camera": "SLOW PUSH-IN → RACK-FOCUS REVEAL",
+          "camera_spec": "35mm, dolly ~8cm eased both ends; focus lands on the subject inside the first 20 frames.",
+          "sound_off_read": "Something is being chosen, or someone is delighted, or the price is stated. Legible with no audio in under a second.",
+          "status": "TO GENERATE x3"
+        },
+        {
+          "id": "A02",
+          "time": "1.5–4.0s",
+          "function": "CONTEXT / TENSION",
+          "content": "The brother's hands and forearm only, holding a small kraft box across a raw cotton cloth; the coiled rakhi thread beside it. She begins to reach. The occasion is established without a single word.",
+          "text": "RAKHI IS FRIDAY",
+          "text_role": "setup",
+          "camera": "RACK-FOCUS REVEAL → LATERAL DOLLY GLIDE",
+          "camera_spec": "35mm; focus hands off from the box to her, then a few cm lateral drift opening the two-shot.",
+          "sound_off_read": "A gift is being given for Rakhi, and the date is on screen.",
+          "reuse": "../stage-b/E01_v2.png — reframe for safe zones",
+          "status": "REFRAME"
+        },
+        {
+          "id": "A03",
+          "time": "4.0–7.0s",
+          "function": "PRODUCT REVEAL",
+          "content": "The box opens in her hands: the necklace on its cotton pad, medallion and pearl drop clear and unobstructed, chain coiled beside it. First unambiguous look at what is being sold.",
+          "text": null,
+          "text_role": null,
+          "camera": "CREEPING MACRO DRIFT → RACK-FOCUS REVEAL",
+          "camera_spec": "100mm macro; few cm lateral so the sun rakes the stones, then focus pulls from chain to medallion.",
+          "sound_off_read": "This is the product, and this is exactly what it looks like.",
+          "reuse": "../stage-b/E02_v2.png",
+          "status": "REUSE"
+        },
+        {
+          "id": "A04",
+          "time": "7.0–10.5s",
+          "function": "PROOF / DETAIL",
+          "content": "THE OBJECTION BEAT. Extreme macro on the medallion at her collarbone: the bezel edges even and bright, the pearl drop sitting true, the clasp closing cleanly. Shot to read as substantial rather than thin — this is the frame that has to say 'this does not look like Rs.549 in person'.",
+          "text": "LOOKS LIKE MORE",
+          "text_role": "proof",
+          "camera": "SKIN-GRAZE TRACK → CREEPING MACRO DRIFT",
+          "camera_spec": "100mm macro; slow graze along the collarbone, settling into a few cm of drift across the setting.",
+          "sound_off_read": "The finish is good up close. It does not look cheap.",
+          "status": "TO GENERATE — new, and the highest-value still in the set"
+        },
+        {
+          "id": "A05",
+          "time": "10.5–14.0s",
+          "function": "IN-USE",
+          "content": "She is wearing it and leans in to tie the rakhi on her brother's wrist. Both pairs of hands in frame, his face out of frame entirely. The product doing its job in the real occasion.",
+          "text": null,
+          "text_role": null,
+          "camera": "SLOW PUSH-IN → LATERAL DOLLY GLIDE",
+          "camera_spec": "50mm chest height; gentle push to the working hands, release into lateral drift so the necklace clears her wrist.",
+          "sound_off_read": "She is wearing it, during Rakhi, doing the thing Rakhi is about.",
+          "reuse": "../stage-b/E03_v2.png",
+          "status": "REUSE"
+        },
+        {
+          "id": "A06",
+          "time": "14.0–17.5s",
+          "function": "PAYOFF",
+          "content": "Close portrait: hand resting at the medallion, turned to the afternoon light, looking just off camera at her brother with a real open smile. The reason he should buy it, stated as an expression rather than a claim.",
+          "text": "WORTH THE THOUGHT",
+          "text_role": "payoff",
+          "camera": "LATERAL DOLLY GLIDE → BREATH HOLD",
+          "camera_spec": "85mm; a few cm of drift settling to locked off.",
+          "sound_off_read": "She is genuinely happy with it.",
+          "reuse": "../stage-b/E04_v2.png",
+          "status": "REUSE"
+        },
+        {
+          "id": "A07",
+          "time": "17.5–20.0s",
+          "function": "CTA / END CARD",
+          "content": "Product alone, clean and centred on the cotton cloth against warm plaster, symmetric, generous empty space in the lower third for the offer lockup and button. No person. Composed to hold on a freeze.",
+          "text": "RS.549  ·  SHOP NOW",
+          "text_role": "cta",
+          "camera": "TILT-DOWN SETTLE → tail freeze",
+          "camera_spec": "50mm; small settle to rest, then absolute stillness.",
+          "sound_off_read": "The whole offer — product, price, action — with no audio at all.",
+          "status": "TO GENERATE — new"
+        }
+      ],
+      "palette_lock": ["#3A2F24", "#C9A24A", "#D8C9A6"],
+      "safe_zones": { "top_pct": 14, "bottom_pct": 20 },
+      "stills_to_generate": 5,
+      "stills_reused": 4,
+      "_note": "4 of 7 body beats come free from the editorial run. New spend is A01 x3, A04 and A07.",
+      "est_cost_usd": 0.94
+    },
+    {
+      "stage": "C — video variants",
+      "duration": 20,
+      "aspect_ratio": "9:16",
+      "transitions": [
+        "EDITORIAL MATCH-ON-FORM (A01→A02)",
+        "NEGATIVE-SPACE SLIDE (A02→A03)",
+        "EDITORIAL MATCH-ON-FORM (A03→A04), round box lid to round medallion",
+        "CAUSTIC WIPE (A04→A05), on the travelling sun highlight",
+        "NEGATIVE-SPACE SLIDE (A05→A06), across the plaster",
+        "TEXTURE MORPH (A06→A07), skin to cotton cloth"
+      ],
+      "camera_spec_global": "Full-frame cinema camera, 24fps at a 180-degree shutter so movement carries natural motion blur. Prime lenses, shallow stop. All movement on a fluid-head dolly or slider, eased at both ends. No handheld shake, no snap, no drone move, no zoom. No camera travels more than a hand's width in a shot. Manual focus pulls landing on the beat.",
+      "audio": "Warm instrumental score written to the cuts: sitar and tanpura over a low drone, major-key, opening sparse and gaining warmth, a swell on each cut and a final swell resolving under A07. Sparse diegetic beneath: box lid opening, chain settling, cotton friction, afternoon room tone. Bans: no vocals, voiceover, dialogue, tabla or any percussion, riser, whoosh or stock bed. ENHANCEMENT ONLY — the creative must read fully muted (AR-2).",
+      "variant_count": 3,
+      "est_cost_usd": "TBD — depends on model, see blockers[0]"
+    }
+  ],
+
+  "post": {
+    "overlays": {
+      "A01": "per variant hook line",
+      "A02": "RAKHI IS FRIDAY",
+      "A04": "LOOKS LIKE MORE",
+      "A06": "WORTH THE THOUGHT",
+      "A07": "RS.549 · SHOP NOW + logo lockup"
+    },
+    "tail_freeze": "Hold a chosen A07 frame over the final 1.3s. Measure frame delta first — do not assume the model froze.",
+    "ratio_crops": "9:16 master → 4:5 and 1:1, reframed not letterboxed; re-check safe zones after each crop."
+  },
+
+  "format_mix": {
+    "hero_reel": "this asset, 3 hook variants",
+    "brand_film": "../stage-c/reel_v2_hr10.mp4 — the editorial cut, usable top-of-funnel and as PDP hero",
+    "statics": "A03, A04 and A07 stills double as premium statics",
+    "ugc_cut": "not built — would need a separate handheld-register pass"
+  },
+
+  "creative_naming": "zinora_necklace549_reel_rakhigift_<hookID>_<ratio>_<yymmdd>",
+
+  "compliance": {
+    "claims_substantiated": "'LOOKS LIKE MORE' is subjective framing, not a material claim — acceptable. No durability, material-purity or hypoallergenic claim is made anywhere, which matters because the piece is plated brass with synthetic stones.",
+    "price_matches_pdp": "Rs.549 / MRP Rs.999 as scraped 2026-08-01 — RE-VERIFY BEFORE LAUNCH",
+    "likeness_rights": "N/A — fully synthetic persona, cast in-flow, not derived from any real individual",
+    "ai_disclosure": "Per current Meta policy for synthetic media — confirm before launch"
+  },
+
+  "performance": {
+    "launched": null, "spend": null, "hook_rate": null, "ctr": null,
+    "roas": null, "winning_variant": null,
+    "learning": "<which hook TYPE won — problem, emotion or price — and what that says about whether this audience buys on guilt, on delight, or on cost>"
+  },
+
+  "blockers": [
+    "VIDEO MODEL. The 7-beat structure needs 20s. Gemini Omni Flash — the model both the editorial cut and this plan's references were built on — caps at 10s and cannot hold it. Either move to a 20s-capable model, or render A01-A04 and A05-A07 as two passes and cut them together in post (adcreative-flow §0). This is unresolved and must be settled before Stage B is worth generating.",
+    "RESOLUTION. 1080p is specified; Omni Flash outputs 720p. Whichever model replaces it should be checked for this, since A04 is a macro proof beat and is exactly where resolution shows."
+  ],
+
+  "hard_rules_applied": [
+    "AR-1 HOOK-IN-1.5: all three hook variants put the subject at full strength in frame one, no build-up",
+    "AR-2 SOUND-OFF LEGIBLE: every beat carries a sound_off_read; audio briefed as enhancement only",
+    "AR-3 SAFE ZONES: top 14% / bottom 20% clear; A07 composed with an empty lower third for the offer lockup",
+    "AR-4 ONE CLAIM: 'a Rakhi gift she will actually wear'. No feature list, no material claims",
+    "AR-5 Named moves from the editorial closed set, each with a lens/mount/travel spec",
+    "AR-6 Match cuts between beats, no cross-fades",
+    "AR-7 CTA PRESENT: A07 end card with price and action",
+    "AR-8 CLAIM TRUTH: price scraped from the live PDP, flagged for re-verification; no unsupportable material claim",
+    "AR-9 Strict 3-colour palette lock: #3A2F24 / #C9A24A / #D8C9A6",
+    "AR-10 TESTABLE AXIS: A01 only; three distinct hook TYPES, body byte-identical",
+    "AR-11 PRODUCT-CORRECT: construction-described with motif names negated, bound to the real listing photo; verified across the reused stills already",
+    "AR-12 IDENTITY LOCK: the character sheet from the editorial run, reused rather than re-cast",
+    "AR-13 REALISM PERMITTED: photoreal people throughout; hook variant v2 is a face in frame one"
+  ],
+  "status": "planned — blocked on blockers[0]"
+}
