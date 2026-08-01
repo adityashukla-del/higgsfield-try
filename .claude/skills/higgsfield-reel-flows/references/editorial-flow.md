@@ -377,6 +377,33 @@ static object.
     clean run: 6 images + 1 video                    ≈ $2.44
     realistic, with casting + drift re-rolls         ≈ $2.90–3.20
 
+## 7b. Product fidelity — two rules learned the expensive way
+
+**Describe construction, never a motif name.** On the trinity-pendant run, the prompt said
+"three interlocking gold rings". That phrase names a *known motif* — flat circles
+interlocked in one plane, the Cartier Trinity — and the model followed the words over the
+attached reference photo in three of four panels, rendering flat hoops (and in the widest
+shot, only two of them). The actual product was three chunky pavé-set bands threaded side
+by side on the chain. Rewriting the description physically — "three short thick tubes,
+roughly as deep as they are wide, threaded side by side, each pavé-set around its outer
+circumference, NOT flat interlocking hoops" — fixed all three on the first retry.
+
+The general rule: a reference image loses to a motif name the model already knows. Say what
+the object *is made of and shaped like*, and explicitly negate the motif it will otherwise
+reach for. This is HR-4 CRAFT-TRUTH's real failure mode, and it fails silently — every
+frame looks like competent jewellery photography, just of the wrong necklace.
+
+**Promote the first correct panel to a reference.** Extreme macro renders the product
+correctly most often, because at that scale the reference photo dominates. Once one panel
+is right, attach it to the re-rolls of the others as an additional anchor described as
+"a previously approved frame from this same shoot showing the product rendered correctly
+in this exact lighting". It carries both the product *and* the scene's light, so it
+transfers better than the flat listing photo alone.
+
+Corollary for review: **zoom into the product before approving a panel.** At full-frame
+scale a wrong pendant reads as fine. The error is only visible at 4–5× crop, and it is much
+cheaper to catch at $0.19 a still than after the video is rendered.
+
 ## 8. Run order
 
 Three human gates, and none of them are optional — each sits immediately before the step
