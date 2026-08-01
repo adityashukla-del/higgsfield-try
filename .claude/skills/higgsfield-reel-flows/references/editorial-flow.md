@@ -160,7 +160,7 @@ recovered — treat them as editorial-flow's own.
 |---|---|---|
 | HR-1 | **ONE-LIGHT LOCK** — a single named light source and one ground for all 4 panels | `style`, every `content` |
 | HR-2 | MIN-TEXT — on-screen text ≥ headline cap-height | panel `text` |
-| HR-3b | **CROP-FORWARD HUMAN** (replaces highMD's HR-3 realism ban, which an on-body shoot cannot satisfy) — photoreal skin permitted; **no sustained full-frontal face**. 3/4 turn, crop at the brow, or gaze down/away. Hands and neck are the heroes. | E03 |
+| HR-3b | **CROP-FORWARD HUMAN** (replaces highMD's HR-3 realism ban, which an on-body shoot cannot satisfy) — photoreal skin permitted; **no sustained full-frontal face**. 3/4 turn, crop at the brow, or gaze down/away. Hands and neck are the heroes. *Superseded by HR-3c on character-led runs — see §7.* | E03 |
 | HR-4 | **CRAFT-TRUTH** — settings, stone cuts and clasps must be physically buildable; no floating stones, no impossible symmetry, no invented technique | E02, E04 |
 | HR-5 | Named camera moves per shot, from the §2 closed set | panel `camera` |
 | HR-6 | Match-cut morphs between shots, no cross-fades | Stage C `transitions` |
@@ -226,7 +226,83 @@ output is only as art-directed as B2.
   (lime plaster and concrete, linen and cotton, flat daylight, honest CZ sparkle rather
   than uncut-stone depth) and keep every hard rule as-is.
 
-## 7. Run order
+## 7. Character-led variant
+
+Default editorial-flow is **product-led**: the piece is the subject and a body appears only
+as a scale cue in E03. **Character-led** makes a person the through-line — they are in
+every panel, and the reel is about someone wearing the piece rather than about the piece.
+That is a different film, and it changes four things.
+
+### The risk moves
+
+Product-led worries about the uncanny face, which HR-3b dodges by never showing one.
+Character-led can't dodge it — so the risk becomes **face drift**: four independently
+generated stills producing four subtly different people, which reads as uncanny even when
+each frame is individually fine. Everything below exists to prevent drift.
+
+| id | rule | replaces |
+|---|---|---|
+| HR-3c | **CHARACTER LOCK** — one identity across every panel and the video. Full face permitted and expected. Lock and restate age band, face shape, skin tone, hair length and texture, and brow/nose/jaw character in *every* panel's `content`; never let a panel describe the person only as "a woman". A dedicated character-sheet reference is mandatory, not optional. | HR-3b |
+
+HR-7's imperfection quota does double duty here and is where the "feel real" actually
+lands: visible skin texture and pores, a flyaway hair, natural facial asymmetry, an
+unstyled hand. A flawless face is the single loudest AI tell.
+
+### Extra generation: the character sheet
+
+Before Stage B, generate a **multi-angle identity sheet** — front, 3/4, profile, one
+expression change, consistent light. This is the anchor every later generation is matched
+against, and it becomes a Stage C reference in its own right. Budget 2–3 attempts: casting
+a face you actually like is not usually a one-shot, and it is far cheaper to re-roll here
+than to discover drift after the stills.
+
+Build the sheet **in-flow**, here. Do not route this to the `persona-factory` skill — it
+overlaps on paper, but it is not reliable and is off-limits unless the user explicitly
+asks for it by name. Even then, confirm before handing the identity step over.
+
+### The reference budget stops being tight
+
+Omni Flash takes 10 refs and product-led only uses 4. Character-led should spend more:
+
+    <IMAGE_REF_0..3>  the four B2 panel stills, in shot order
+    <IMAGE_REF_4>     the character sheet  — identity anchor
+    <IMAGE_REF_5>     a real product photo — product anchor
+
+`<IMAGE_REF_5>` is worth calling out: feeding an actual listing photograph locks the piece
+to the *real* product rather than a plausible invention of it, which is what HR-4
+CRAFT-TRUTH is asking for anyway. Six of ten slots used, and both failure modes — wrong
+face, wrong product — are anchored to something real.
+
+### Panel rhythm, character-led
+
+The product-led rhythm opens on still life and holds the body back until E03. Character-led
+can't — an absent protagonist in E01 followed by a sudden person in E03 reads as two
+different films spliced together.
+
+| Panel | Function | Text? |
+|---|---|---|
+| E01 | **Character establish** — environmental portrait, piece present but not yet the subject | ✅ collection word |
+| E02 | **Macro against skin** — the piece at the collarbone, material-behaviour beat, character still legible in frame | ❌ |
+| E03 | **Gesture** — hand to the pendant, a turn, a settle; the one moving human beat | ✅ 2–4 words |
+| E04 | **Final portrait** — character resolved and still, piece centered, hold into freeze | ❌ |
+
+Camera vocabulary is unchanged, but `SKIN-GRAZE TRACK` and `BREATH HOLD` carry more weight
+here, and `PARALLAX ORBIT (quarter-speed)` becomes usable on E04 in a way it isn't for a
+static object.
+
+### Cost, character-led single-variant
+
+    Stage A   moodboard, medium                    ≈ $0.05
+    NEW       character sheet, high                ≈ $0.19   (budget 2–3 tries: $0.38–0.57)
+    Stage B   contact sheet, high                  ≈ $0.19
+              4 stills, high                       ≈ $0.75
+              text input                           ≈ $0.02
+    Stage C   1 variant × 10s × $0.13/s            ≈ $1.30
+    ------------------------------------------------------
+    clean run: 7 images + 1 video                  ≈ $2.50
+    realistic, with casting + drift re-rolls       ≈ $3.00–3.30
+
+## 8. Run order
 
 1. Stage A → 4 quadrants → **human picks**.
 2. Write `style` (4 slots) + `palette_lock` (3 hexes) from the pick. Fix one light, one ground.

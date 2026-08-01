@@ -26,6 +26,12 @@ If the request is genuinely ambiguous (a product that could go either way, e.g. 
 ask which temperament they want rather than guessing. Kinetic and editorial produce
 completely different films from the same object.
 
+Editorial splits again into **product-led** (the piece is the subject, a body appears only
+as a scale cue) and **character-led** (a person is in every panel and carries the film).
+Character-led needs an extra identity-lock generation and swaps HR-3b for HR-3c — see §7
+of the editorial reference. Ask which one if it isn't stated; "shoot" and "model" usually
+mean character-led, "product reel" usually doesn't.
+
 ## The shared architecture
 
 ### Stage A — moodboard, ~7 credits
