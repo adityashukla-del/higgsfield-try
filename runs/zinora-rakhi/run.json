@@ -1,7 +1,7 @@
 {
   "workflow": "editorial-flow",
-  "variant": "character-led (§7)",
-  "project": "Zinora Jewels Rakhi Indian editorial jewellery reel",
+  "variant": "character-led (\u00a77)",
+  "project": "Zinora Jewels Raksha Bandhan gifting campaign reel",
   "register": "ad creative",
   "product": {
     "name": "Traditional Gold-Plated Necklace Set with Earrings",
@@ -15,14 +15,14 @@
     "construction": "Fine gold-plated chain of small oval gold links alternating with tiny round white pearls and small pale bezel-set stones; ONE round flat medallion ~thumbnail-wide, densely set with small deep ruby-red stones in concentric rings around a larger ruby-red teardrop, scalloped gold edge, ONE white pearl drop beneath. Matching ruby-red cluster earrings with one pearl drop each. Gold-plated brass, bright-cut synthetic stones, faux pearls. NOT a wide ruby collar, NOT kundan, NOT uncut polki."
   },
   "register_swap": {
-    "rule": "editorial-flow.md §6 final caveat",
+    "rule": "editorial-flow.md \u00a76 final caveat",
     "reason": "Rs.549 gold-plated brass with CZ and faux pearls. The default kundan/polki/jadau/banarasi + brass-lamp register would render costume jewellery as heirloom goldwork and collide with HR-4 CRAFT-TRUTH.",
     "substituted": "Contemporary-minimal: lime plaster, chanderi and raw cotton, unglazed terracotta, flat north-window daylight, honest bright-cut sparkle rather than uncut-stone depth. Every hard rule kept as-is."
   },
-  "style": "pale lime-plaster / sage-olive / gold-plate contemporary minimal, slow-cinema restraint, north-window daylight sliding across bright-cut ruby stones and a single pearl drop, thin didone serif with Devanagari counterpart",
-  "light_lock": "single soft north-window daylight from camera left, gentle falloff right",
-  "ground_lock": "pale lime-plaster wall with sage-olive chanderi drape",
-  "rakhi_cue": "A coiled red-and-gold cotton rakhi thread on an unglazed terracotta dish, far out of focus on the plaster ledge in E01 only. Deliberately not marigold/diya shorthand (HR-8).",
+  "style": "warm lime-plaster / ivory / gold-plate contemporary minimal, slow-cinema restraint with human warmth, low afternoon sun raking across bright-cut ruby stones and a single pearl drop, thin didone serif with Devanagari counterpart",
+  "light_lock": "single warm low late-afternoon sun from camera left, honey-coloured, long soft leaf shadows",
+  "ground_lock": "warm lime-plaster wall with raw cotton cloth",
+  "rakhi_cue": "Structural, not decorative: the rakhi thread is tied on screen in E03. A coiled thread also sits on the cotton cloth in E01.",
   "duration": 10,
   "aspect_ratio": "9:16",
   "resolution": "720p",
@@ -51,15 +51,22 @@
           "which": "character-led board, in use",
           "file": "stage-a/moodboard.png",
           "url": "https://v3b.fal.media/files/b/0aa49404/AoYK5sqNngAMc31ja_3Ia_3HBL9tYR.png"
+        },
+        {
+          "id": "moodboard_rakhi.py run",
+          "which": "v2 Rakhi gifting board, IN USE",
+          "file": "stage-a/moodboard_rakhi.png",
+          "url": "https://v3b.fal.media/files/b/0aa4946c/loiY-cfedB4f7JeveD6f5_JxOR9qKC.png"
         }
       ],
       "picked_frame": "BOTTOM-RIGHT (sage-olive chanderi drape over a warm bone blouse, hair in a low loose bun, back-three-quarter framing, pale lime-plaster wall, soft single-source daylight from camera left - the cleanest neckline read of the four)",
-      "est_cost_usd": 0.10
+      "est_cost_usd": 0.15,
+      "picked_frame_v2": "BOTTOM-RIGHT (warmest afternoon light, fullest genuine smile, cleanest neckline read). All four quadrants came back as one coherent look and happened to lay out the four beats, so the board doubled as a beat check."
     },
     {
       "stage": "GATE 2 - character source",
       "chosen": "C - cast in-flow",
-      "note": "No upload supplied, so no likeness-rights question arises. persona-factory not used. The listing photo's own model was deliberately NOT used as the identity anchor - it depicts the product, and per §7b one anchor answers one question."
+      "note": "No upload supplied, so no likeness-rights question arises. persona-factory not used. The listing photo's own model was deliberately NOT used as the identity anchor - it depicts the product, and per \u00a77b one anchor answers one question."
     },
     {
       "stage": "Character sheet - 3 shots, studio ground, NO product",
@@ -74,13 +81,31 @@
       "est_cost_usd": 0.19
     },
     {
-      "stage": "B - 4 character-led stills via /edit (no contact sheet, §7)",
+      "stage": "B - 4 character-led stills via /edit (no contact sheet, \u00a77)",
       "endpoint": "openai/gpt-image-2/edit",
       "image_size": "portrait_16_9",
       "quality": "high",
-      "anchors": ["Stage A bottom-right quadrant", "character sheet (identity only)", "listing photo (product only)"],
+      "anchors": [
+        "Stage A bottom-right quadrant",
+        "character sheet (identity only)",
+        "listing photo (product only)"
+      ],
       "execution": "parallel, 4 workers",
-      "panels": [
+      "camera_recirculation": "6 distinct moves across 8 slots. SLOW PUSH-IN and RACK-FOCUS REVEAL each used twice; one true handoff at the E01->E02 seam (RACK-FOCUS REVEAL trails E01 and leads E02).",
+      "palette_lock": [
+        "#3A342C",
+        "#C9A24A",
+        "#CFCDB4"
+      ],
+      "urls": {
+        "E01": "https://v3b.fal.media/files/b/0aa4942a/qEC3cwAYdfyXp3a8q29Ln_IE51M8Qq.png",
+        "E02": "https://v3b.fal.media/files/b/0aa4941a/XPAgvcYfay--s86uhN62y_tV172JIw.png",
+        "E03": "https://v3b.fal.media/files/b/0aa4941a/z1Pof1zulqhBHPS1h9-6r_rwpnBmIw.png",
+        "E04": "https://v3b.fal.media/files/b/0aa4942a/IEWyOMYM3rHo5Vr6A6vJT_PuwmYtFo.png"
+      },
+      "qa": "Zoom-checked per \u00a77b before Stage C: zoom_product.png confirms slim pearl chain + single round ruby medallion + one pearl drop in all four (HR-4 clean, no drift to a ruby collar). zoom_faces.png confirms one identity across E01/E03/E04 including the right-cheek mole. No re-rolls needed. v2 re-checked the same way; product and identity both hold across the new four.",
+      "est_cost_usd": 1.8,
+      "cut_v1": [
         {
           "id": "E01",
           "time": "0.0-2.5s",
@@ -110,16 +135,59 @@
           "camera": "BREATH HOLD -> tail freeze"
         }
       ],
-      "camera_recirculation": "6 distinct moves across 8 slots. SLOW PUSH-IN and SKIN-GRAZE TRACK each used twice; one true handoff at the E02->E03 seam (SKIN-GRAZE TRACK trails E02 and leads E03).",
-      "palette_lock": ["#3A342C", "#C9A24A", "#CFCDB4"],
-      "urls": {
-        "E01": "https://v3b.fal.media/files/b/0aa4942a/qEC3cwAYdfyXp3a8q29Ln_IE51M8Qq.png",
-        "E02": "https://v3b.fal.media/files/b/0aa4941a/XPAgvcYfay--s86uhN62y_tV172JIw.png",
-        "E03": "https://v3b.fal.media/files/b/0aa4941a/z1Pof1zulqhBHPS1h9-6r_rwpnBmIw.png",
-        "E04": "https://v3b.fal.media/files/b/0aa4942a/IEWyOMYM3rHo5Vr6A6vJT_PuwmYtFo.png"
-      },
-      "qa": "Zoom-checked per §7b before Stage C: zoom_product.png confirms slim pearl chain + single round ruby medallion + one pearl drop in all four (HR-4 clean, no drift to a ruby collar). zoom_faces.png confirms one identity across E01/E03/E04 including the right-cheek mole. No re-rolls needed.",
-      "est_cost_usd": 0.90
+      "panels": [
+        {
+          "id": "E01",
+          "time": "0.0-2.5s",
+          "beat": "THE OFFER",
+          "content": "Brother's hands and forearm enter from the left holding out a small kraft-brown box across a raw cotton cloth; she reaches for it, smile opening. Rakhi thread coiled on the cloth. Long leaf shadows above.",
+          "text": "RAKHI",
+          "camera": "SLOW PUSH-IN -> RACK-FOCUS REVEAL",
+          "camera_spec": "35mm at eye level. Dolly creeps ~10cm across the full 2.5s, eased in and out. Focus starts on the box in the foreground and pulls back onto her face as she reacts.",
+          "performer_spec": "His hands hold still. She lifts her eyes from box to brother, hand rising unhurriedly into frame, smile opening from closed. One slow blink. No lunge.",
+          "flaw": "cotton cloth rumpled and creased unevenly"
+        },
+        {
+          "id": "E02",
+          "time": "2.5-5.0s",
+          "beat": "THE OPENING",
+          "content": "Extreme macro on the opened box in her hands: the medallion and pearl drop catching the low sun, chain coiled beside it. Both pairs of hands only, no face.",
+          "text": null,
+          "camera": "CREEPING MACRO DRIFT -> RACK-FOCUS REVEAL",
+          "camera_spec": "100mm macro, very shallow. Camera slides a few cm laterally so the sun rakes along the stones and the highlight travels the chain, then focus pulls from the coiled chain forward onto the medallion.",
+          "performer_spec": "Hands only. Her fingertips tilt the box a few degrees to the light; his fingers steady beneath. No other movement \u2014 the shot is about light crossing metal.",
+          "flaw": "faint scuff on the box lid, one thread lifting from the cotton pad"
+        },
+        {
+          "id": "E03",
+          "time": "5.0-7.5s",
+          "beat": "THE EXCHANGE",
+          "content": "Wearing the necklace, she ties the red-and-gold rakhi around her brother's wrist. Both pairs of hands in frame, his face out of frame entirely.",
+          "text": "FOR HER",
+          "camera": "SLOW PUSH-IN -> LATERAL DOLLY GLIDE",
+          "camera_spec": "50mm at chest height. Gentle push toward her working hands, then release into a few cm of lateral drift right, opening the frame so the necklace clears her wrist. Focus holds the knot, face soft but readable behind.",
+          "performer_spec": "Fingers work the thread and pull the knot snug with two small deliberate tugs; his forearm steady, fingers relaxing once it sets. She looks down at her work, smiling to herself, then lifts her eyes toward him near the end.",
+          "flaw": "dupatta slipped off one shoulder, hanging asymmetric"
+        },
+        {
+          "id": "E04",
+          "time": "7.5-10.0s",
+          "beat": "THE RESOLVE",
+          "content": "Final close portrait: hand resting at the medallion, turned toward the window light, looking just off camera at her brother with a real open smile. Clean warm plaster with a soft leaf shadow.",
+          "text": null,
+          "camera": "BREATH HOLD -> tail freeze",
+          "camera_spec": "85mm portrait. Essentially locked off, faintest residual settle in the first half second then absolutely still. Focus on her eyes, medallion sharp at the collarbone.",
+          "performer_spec": "Hand comes to rest at the medallion, turns a few degrees to the light, real warm smile reaching the eyes, one slow blink, then holds. No mouth movement suggesting speech.",
+          "flaw": "one flyaway hair catching the sun at her temple"
+        }
+      ],
+      "cinema_standard": "Specified globally in the Stage C prompt and per shot: full-frame cinema camera, 24fps at a 180-degree shutter so movement carries natural motion blur; prime lenses named per shot; all movement on a fluid-head dolly or slider, eased at both ends; no handheld shake, no snap, no drone move, no zoom; no camera travels more than a hand's width in a shot; manual focus pulls landing on the beat.",
+      "urls_v2": {
+        "E01": "https://v3b.fal.media/files/b/0aa49468/aynLQkDLhrHwjJPtE1NXT_qIjhxzHo.png",
+        "E02": "https://v3b.fal.media/files/b/0aa49468/i7XoAfhj3q-Dn-Fe-zBl2_zwbs79gn.png",
+        "E03": "https://v3b.fal.media/files/b/0aa49468/vCpT5a6_G5gmCdaw_ljya_Y97sii5h.png",
+        "E04": "https://v3b.fal.media/files/b/0aa49478/-cYPPMWlhnxSMSzcG3nPM_L974vB0b.png"
+      }
     },
     {
       "stage": "C - Omni Flash reference-to-video",
@@ -128,56 +196,97 @@
       "duration": 10,
       "aspect_ratio": "9:16",
       "references": [
-        { "role": "shot_1", "tag": "<IMAGE_REF_0>", "source": "stage-b/E01.png" },
-        { "role": "shot_2", "tag": "<IMAGE_REF_1>", "source": "stage-b/E02.png" },
-        { "role": "shot_3", "tag": "<IMAGE_REF_2>", "source": "stage-b/E03.png" },
-        { "role": "shot_4", "tag": "<IMAGE_REF_3>", "source": "stage-b/E04.png" },
-        { "role": "identity_anchor", "tag": "<IMAGE_REF_4>", "source": "character/character-sheet.png" },
-        { "role": "product_anchor", "tag": "<IMAGE_REF_5>", "source": "product/listing.jpg" }
+        {
+          "role": "shot_1",
+          "tag": "<IMAGE_REF_0>",
+          "source": "stage-b/E01.png"
+        },
+        {
+          "role": "shot_2",
+          "tag": "<IMAGE_REF_1>",
+          "source": "stage-b/E02.png"
+        },
+        {
+          "role": "shot_3",
+          "tag": "<IMAGE_REF_2>",
+          "source": "stage-b/E03.png"
+        },
+        {
+          "role": "shot_4",
+          "tag": "<IMAGE_REF_3>",
+          "source": "stage-b/E04.png"
+        },
+        {
+          "role": "identity_anchor",
+          "tag": "<IMAGE_REF_4>",
+          "source": "character/character-sheet.png"
+        },
+        {
+          "role": "product_anchor",
+          "tag": "<IMAGE_REF_5>",
+          "source": "product/listing.jpg"
+        }
       ],
       "transitions": [
-        "EDITORIAL MATCH-ON-FORM (E01->E02), on the round shape of the medallion",
-        "CAUSTIC WIPE (E02->E03), on the moving daylight highlight",
-        "NEGATIVE-SPACE SLIDE (E03->E04), across the empty plaster"
+        "EDITORIAL MATCH-ON-FORM (E01->E02), the round box lid becoming the round medallion",
+        "CAUSTIC WIPE (E02->E03), on the travelling sun highlight",
+        "NEGATIVE-SPACE SLIDE (E03->E04), across the warm plaster wall"
       ],
       "audio": "Warm instrumental score written to the cuts: sitar and tanpura over a low sustained drone, unhurried and major-key, a gentle swell landing on each of the three cuts and the final swell resolving under shot 4. Sparse diegetic underneath: fine chain settling, chanderi friction, distant room tone. Bans: no vocals, no voiceover, no tabla or any percussion, no drums, no cinematic riser, no whoosh, no stock bed.",
       "variant_count": 1,
       "output": "stage-c/reel.mp4 (10.01s, 720x1280, 24fps, AAC stereo)",
       "video_url": "https://v3b.fal.media/files/b/0aa49447/OdmFqn7bmrMEqJvl3fbaa_0495d2f1a6804abd9eafa18d412b309b.mp4",
-      "est_cost_usd": 1.30
+      "est_cost_usd": 2.6,
+      "request_id_v2": "019fbce8-4744-75d0-a12e-97a4cf13c710",
+      "video_url_v2": "https://v3b.fal.media/files/b/0aa49493/uh-B9RZzx6DKj_S8OIS6w_4df73a2e850c4da29cfaeeaa5eeefca8.mp4",
+      "output_v2": "stage-c/reel_v2.mp4 (10.01s, 720x1280, 24fps, AAC stereo); delivered as reel_v2_hr10.mp4",
+      "audio_v2": "Warm instrumental score written to the cuts: sitar and tanpura over a low drone, major-key, opening sparse and gaining warmth, a swell on each of the three cuts and a final swell resolving under shot 4. Sparse diegetic beneath: box lid opening, chain settling, cotton friction, afternoon room tone. Bans: no vocals, voiceover, dialogue, tabla or any percussion, riser, whoosh or stock bed."
     }
   ],
   "post": {
-    "hr10_tail_freeze": "Applied in the edit, as §7c requires. Measured mean frame-to-frame delta over the last second of reel.mp4 was 4.9-13.3 - no freeze, exactly the documented Omni Flash behaviour. Held the 8.70s frame over the final 1.3s with the original audio bed intact: stage-c/reel_hr10.mp4. Post-fix tail delta 0.00.",
+    "hr10_tail_freeze": "Applied in the edit both cuts, per \u00a77c. v2 raw render measured 11.2-20.5 mean frame delta over the last second \u2014 no freeze, as documented. Held the 8.70s frame (chosen from four candidates: fullest smile, medallion centered and unobstructed) over the final 1.3s with the original audio intact. Post-fix tail delta 0.00. Output: stage-c/reel_v2_hr10.mp4",
     "pending": [
-      "Composite on-screen text in post (HR-2): 'RAKHI' over E01, 'WORN, NOT KEPT' over E03. Not prompted at 720p per §7c.",
+      "Composite on-screen text in post (HR-2): 'RAKHI' over E01, 'FOR HER' over E03. Not prompted at 720p per \u00a77c.",
       "Logo, CTA and price overlay in post, per the run override - none baked into any generation.",
-      "Optional upscale pass if this goes anywhere beyond in-feed (720p ceiling, §6)."
+      "Optional upscale pass if this goes anywhere beyond in-feed (720p ceiling, \u00a76)."
     ]
   },
   "cost": {
-    "stage_a_usd": 0.10,
+    "stage_a_usd": 0.15,
     "character_sheet_usd": 0.19,
-    "stage_b_usd": 0.90,
-    "text_input_usd": 0.02,
-    "stage_c_usd": 1.30,
-    "total_usd_est": 2.51,
-    "basis": "Run entirely on fal. Video figure is firm ($0.13/s x 10s x 1 variant); image figures are the documented +/-20% estimates (gpt-image-2 is alpha on fal and per-size token counts are unpublished)."
+    "stage_b_usd": 1.8,
+    "text_input_usd": 0.04,
+    "stage_c_usd": 2.6,
+    "total_usd_est": 4.78,
+    "basis": "Run entirely on fal, two full cuts. Video is firm ($0.13/s x 10s x 1 variant x 2 cuts); image figures are the documented +/-20% estimates. v2 cut alone: ~$2.25 (moodboard re-roll + 4 stills + 1 video); the character sheet was reused free."
   },
   "known_liberties": [
-    "In the rendered shot 2 macro, Omni Flash simplified the chain to a plain gold cable link and dropped the alternating pearls. The medallion, teardrop centre and pearl drop are correct. There is no seed, so this is not retryable as a fix - only re-rollable as a different take."
+    "v1 only: Omni Flash simplified the shot-2 chain to a plain cable link. Not present in v2 \u2014 the v2 macro renders the pearl-and-gold chain correctly.",
+    "No seed exists on Omni Flash, so neither cut is reproducible. Keep the files."
   ],
   "hard_rules_applied": [
-    "HR-1 ONE-LIGHT LOCK: single north-window daylight from camera left on lime plaster, one ground, all 4 panels and the video",
-    "HR-2 MIN-TEXT: on-screen copy limited to 'RAKHI' and 'WORN, NOT KEPT', composited in post at controlled cap-height",
-    "HR-3c CHARACTER LOCK: one identity across all panels and the video; age band, face shape, skin tone, hair and brow/nose/jaw character restated in every panel prompt; dedicated no-product character sheet bound as <IMAGE_REF_4>",
+    "HR-1 ONE-LIGHT LOCK: single warm low late-afternoon sun from camera left on lime plaster, one ground, all 4 panels and the video",
+    "HR-2 MIN-TEXT: on-screen copy limited to 'RAKHI' and 'FOR HER', composited in post at controlled cap-height",
+    "HR-3c CHARACTER LOCK: one identity across all panels and the video, restated in every panel prompt, no-product character sheet bound as <IMAGE_REF_4>. The brother is hands-and-forearm only precisely so no second identity needs locking.",
     "HR-4 CRAFT-TRUTH: product described by construction rather than by motif name, with the ruby-collar and kundan/polki readings explicitly negated; zoom-verified in all four stills",
-    "HR-5 Named camera moves per shot, from the editorial closed set only; no highMD kinetic moves",
+    "HR-5 Named camera moves per shot from the editorial closed set only, each additionally specified as a lens, mount and travel distance to a cinema standard; no highMD kinetic moves",
     "HR-6 Match-cut morphs between shots (no cross-fades), each anchored to a physical event",
     "HR-7 IMPERFECTION QUOTA: >=1 authored flaw per panel (loose chanderi thread, open pores and stray hair, asymmetric drape, temple flyaway)",
     "HR-8 NO STOCK-AI TELLS: no flare bloom, orange-teal grade, plastic skin, bokeh balls, petal-fall, marigold-and-diya shorthand; expressed as positive direction since Omni Flash has no negative prompt",
     "HR-9 Strict 3-colour palette lock: #3A342C ink / #C9A24A gold plate / #CFCDB4 plaster-sage ground",
     "HR-10 Tail freeze on the final 1.3s: not achievable on Omni Flash, done in post and measured (delta 0.00)"
   ],
-  "status": "delivered"
+  "status": "delivered",
+  "cut": "v2 \u2014 gifting narrative (v1 solo beauty film superseded; files kept as *_v1 / no-suffix originals)",
+  "narrative": {
+    "premise": "A brother gives his sister the necklace; she ties his rakhi; she wears it.",
+    "why_v2": "v1 was a solo beauty film with no story, no second person and no expression change \u2014 it read dead. v2 adds a gifting arc and warmth.",
+    "second_person": "The brother appears as HANDS AND FOREARM ONLY, never a face. Deliberate: it puts a relationship in frame without introducing a second identity that could drift across four independent generations. HR-3c still governs her alone.",
+    "light_change": "Light lock moved from cool single-window north daylight to warm low late-afternoon sun from camera left with leaf shadows on lime plaster. HR-1 still satisfied \u2014 one named source, one ground, all four panels and the video."
+  },
+  "palette_lock_v2": [
+    "#3A2F24",
+    "#C9A24A",
+    "#D8C9A6"
+  ]
 }
