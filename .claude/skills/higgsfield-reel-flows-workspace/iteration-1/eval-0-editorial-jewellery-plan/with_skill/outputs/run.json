@@ -1,0 +1,128 @@
+{
+  "_readme": "editorial-flow run plan — POLKI CHANDBALI wedding-season Instagram reel. PLANNED ONLY, nothing rendered (Higgsfield MCP not connected). Grammar, closed camera/transition vocabularies and hard rules per .claude/memory/editorial-flow.md. Stage A's human pick is still open: `style`, `palette_lock`, `light_lock` and `ground_lock` below are PROVISIONAL and must be rewritten from the picked quadrant's prose before Stage B is run.",
+  "workflow": "editorial-flow",
+  "project": "POLKI CHANDBALI Indian editorial jewellery reel",
+  "style": "warm bone / oxblood / antique-gold editorial, slow-cinema restraint, caustic light crawling across uncut polki facets as the chandbali swings and settles, thin didone serif with a Devanagari counterpart",
+  "style_status": "PROVISIONAL — written pre-pick for costing and producer sign-off only. Rewrite all 4 slots from the Stage A picked quadrant's prose description before Stage B.",
+  "light_lock": "hard late-afternoon sun broken by a marble jaali screen (jaali-screen cast shadow) — ONE light, all 4 panels",
+  "ground_lock": "aged brass tray — ONE surface, all 4 panels",
+  "duration": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "image_model": "gpt_image_2",
+  "video_model": "google/gemini-omni-flash/reference-to-video",
+  "stages": [
+    {
+      "stage": "A — Foundation moodboard",
+      "tool": "higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "prompt": "editorial campaign photography, 2026 luxury print vibe. 4 DIFFERENT editorial treatments in a 2x2 grid. SLOW EDITORIAL mode: campaign stills register, restraint, negative space, single-source light. Subject: polki chandbali earrings, bridal heritage jewellery, museum-grade Indian craft.",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "job_id": null,
+      "picked_frame": null,
+      "pick_gate": "OPEN — human must pick one quadrant and record it as position PLUS prose description. Stage B reads the prose, not the position. Do not proceed to B without it.",
+      "candidate_treatments_expected": [
+        "top-left: jaali-shadow still-life on aged brass, hard slatted light, deep oxblood shadow",
+        "top-right: single-window north light on lime plaster, near-monochrome bone, very high negative space",
+        "bottom-left: banarasi silk drape ground, brass-lamp warmth, tighter and richer",
+        "bottom-right: red-oxide floor + monsoon-overcast diffusion, flattest and most graphic"
+      ],
+      "credit_cost": 7
+    },
+    {
+      "stage": "B — 4-panel board + per-panel stills",
+      "tool": "higgsfield_enhancer (flow: editorial-board) + higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "foundation_source": "moodboard-pick",
+      "foundation_position": null,
+      "outputs": {
+        "B1_contact_sheet": "4-up board at 3:2, for human approval",
+        "B2_panel_stills": "4 standalone stills at 9:16 — these ARE Stage C's reference images. Omni Flash cannot read a 4-up grid as four shots; skipping B2 breaks the run."
+      },
+      "panels": [
+        {
+          "id": "E01",
+          "time": "0.0–2.5s",
+          "content": "STILL-LIFE ESTABLISH: a single polki chandbali laid on an aged brass tray, jaali-screen shadow slats falling across the tray, wide negative space above, no body in frame. Caustic light just beginning to crawl across the uncut polki facets. Flaw: fine dust and a hairline scratch on the brass, one shadow slat slightly out of parallel.",
+          "text": "POLKI",
+          "camera": "SLOW PUSH-IN → RACK-FOCUS REVEAL"
+        },
+        {
+          "id": "E02",
+          "time": "2.5–5.0s",
+          "content": "EXTREME MACRO: the kundan-set uncut polki stone and its foil backing filling the frame — the material-behaviour beat, jaali-screen light crawling across the facets and throwing a caustic smear onto the brass beneath. Subject kept large in frame to protect the 720p ceiling. Flaw: one facet unpolished and slightly cloudy, a trace of setting lac visible at the bezel edge.",
+          "text": null,
+          "camera": "RACK-FOCUS REVEAL → CREEPING MACRO DRIFT"
+        },
+        {
+          "id": "E03",
+          "time": "5.0–7.5s",
+          "content": "ON-BODY CROP: ear and jaw-to-collarbone crop, the chandbali worn and swinging to a settle against the neck, scale finally readable against skin; same jaali slats now on the skin and on a raw khadi shoulder. HR-3b: 3/4 turn, crop at the brow, gaze down and away — no sustained full-frontal face; ear, neck and the swing are the heroes. Flaw: a loose thread at the khadi edge, one strand of hair across the ear wire.",
+          "text": "WORN, NOT DISPLAYED",
+          "camera": "CREEPING MACRO DRIFT → BREATH HOLD"
+        },
+        {
+          "id": "E04",
+          "time": "7.5–10.0s",
+          "content": "FINAL CENTERED STILL: the pair of chandbalis resolved and centered on the aged brass tray, symmetric composition, jaali shadow now still, caustics settled to a single quiet highlight per stone. Holds into a tail freeze on the final 1.3s. Flaw: the right earring hangs a few degrees off true, chain not perfectly coiled.",
+          "text": null,
+          "camera": "BREATH HOLD → tail freeze"
+        }
+      ],
+      "palette_lock": ["#2B1512", "#C6A15B", "#E3D8C6"],
+      "palette_lock_note": "ink = oxblood-black #2B1512, accent-metal = antique gold #C6A15B, ground = warm bone #E3D8C6. PROVISIONAL — resample the 3 hexes off the picked quadrant.",
+      "job_ids": [],
+      "credit_cost": 35
+    },
+    {
+      "stage": "C — Omni Flash reference-to-video",
+      "endpoint": "google/gemini-omni-flash/reference-to-video",
+      "duration": 10,
+      "duration_note": "endpoint defaults to 8s — 10 must be set explicitly or a panel is lost",
+      "aspect_ratio": "9:16",
+      "resolution": "720p",
+      "references": [
+        { "role": "shot_1", "source": "B2/E01.png" },
+        { "role": "shot_2", "source": "B2/E02.png" },
+        { "role": "shot_3", "source": "B2/E03.png" },
+        { "role": "shot_4", "source": "B2/E04.png" }
+      ],
+      "transitions": [
+        "EDITORIAL MATCH-ON-FORM (E01→E02) — the chandbali's crescent arc matches into the stone bezel's curve",
+        "CAUSTIC WIPE (E02→E03) — the travelling caustic smear wipes frame and lands as a jaali slat on skin",
+        "NEGATIVE-SPACE SLIDE (E03→E04) — the empty bone-toned field above the shoulder slides across into the centered tray"
+      ],
+      "transition_substitutes_held": ["TEXTURE MORPH", "FABRIC OCCLUSION"],
+      "audio": "Sparse diegetic only: metal-on-metal chandbali chain settle, raw khadi and silk friction, distant courtyard room tone, one low tanpura swell under E04. No percussion, no voiceover, no stock cinematic riser.",
+      "audio_note": "generated natively by Omni Flash — no separate audio pass",
+      "variant_count": 2,
+      "response_ids": [],
+      "est_cost_usd": 2.6
+    }
+  ],
+  "cost": {
+    "higgsfield_credits": 42,
+    "usd": 2.6,
+    "breakdown": "A 7 + B 35 (contact sheet + 4 stills) = 42 credits; C 2 variants x 10s x ~$0.13/s ≈ $2.60",
+    "confidence": "credits firm; USD is from third-party pricing pages — confirm fal's live per-second rate before a batch"
+  },
+  "hard_rules_applied": [
+    "HR-1 ONE-LIGHT LOCK: jaali-screen cast shadow + aged brass tray held across all 4 panels",
+    "HR-2 MIN-TEXT: POLKI / WORN, NOT DISPLAYED set at or above headline cap-height",
+    "HR-3b CROP-FORWARD HUMAN: E03 is a 3/4 turn cropped at the brow, gaze away; no sustained full-frontal face",
+    "HR-4 CRAFT-TRUTH: kundan foil-backed setting, visible lac, real ear-wire and chain — no floating stones or invented technique",
+    "HR-5 Named camera moves per shot, from the editorial closed set only",
+    "HR-6 Match-cut morphs between shots (no cross-fades) — 3 seams, each type used once",
+    "HR-7 IMPERFECTION QUOTA: one authored flaw logged in every panel's content",
+    "HR-8 NO STOCK-AI TELLS: no flare bloom, orange-teal grade, plastic skin, bokeh balls, petal-fall, marigold-and-diya shorthand",
+    "HR-9 Strict 3-colour palette lock (#2B1512 / #C6A15B / #E3D8C6)",
+    "HR-10 Tail freeze on final 1.3s of E04"
+  ],
+  "caveats": [
+    "720p is the Omni Flash ceiling and macro is where that shows — shot 9:16 so the pixel budget goes vertical, E02 kept large in frame, plan an upscale pass if this goes to print/OOH.",
+    "Exact Stage C parameter names (reference_images vs image_urls, role-tag syntax, whether negative_prompt/seed exist) are unconfirmed — read the endpoint's own API docs before the first call.",
+    "Higgsfield MCP is not connected in this session; no job_ids, response_ids or billed costs have been recorded."
+  ],
+  "status": "planned"
+}

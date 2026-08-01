@@ -1,0 +1,221 @@
+{
+  "run_id": "polki-chandbali-wedding-reel-001",
+  "created": "2026-07-31",
+  "status": "planned_only_not_rendered",
+  "note": "Higgsfield is not connected in this session. Nothing below has been submitted. All model names, parameters and credit figures are the plan of record and must be re-verified against the live Higgsfield model list before the producer submits Stage A.",
+  "brief": {
+    "client_line": "Polki chandbali earring line, wedding season launch",
+    "deliverable": "1x Instagram Reel, 9:16, 15s, sound-on but music-led (no voiceover)",
+    "product": {
+      "name": "Polki Chandbali Earrings",
+      "category": "fine / bridal jewellery",
+      "hero_features": [
+        "uncut polki diamonds set in kundan-style closed gold settings",
+        "crescent (chand) chandbali silhouette with articulated lower dome",
+        "seed-pearl or emerald bead drop fringe",
+        "22k-tone gold with visible hand-set irregularity"
+      ],
+      "scale_note": "Earrings are approx 6-7cm drop. Every framing must respect real scale - no oversized props that make them read as costume."
+    },
+    "audience": "Indian brides and bridal-adjacent guests, 24-34, metro + NRI, saving reels for shortlists",
+    "objective": "Desire + save. Not a discount ad. Craft and heirloom weight over speed.",
+    "platform_specs": {
+      "aspect_ratio": "9:16",
+      "resolution_target": "1080x1920",
+      "duration_s": 15,
+      "safe_area_note": "Keep all on-screen text inside the middle 70% vertically - Instagram UI eats the top 250px and bottom 400px."
+    }
+  },
+  "creative_direction": {
+    "one_line": "Heirloom light - the earrings treated as a museum object that happens to be worn.",
+    "temperament": "Slow, warm, editorial. Campaign-still stillness rather than kinetic product-reel energy. Motion is drift and breath, never whip or crash.",
+    "palette": {
+      "deep_maroon": "#5C1A22",
+      "antique_gold": "#C9A227",
+      "warm_ivory": "#F2E6D2"
+    },
+    "palette_lock": true,
+    "lighting": "Single soft directional key from camera-left, warm 3200K, deep unlit falloff on the right. One controlled specular kick on the polki facets. Practical diya glow as a secondary warm bounce - never as the key.",
+    "texture_vocabulary": [
+      "raw silk and tissue-weave sari cloth",
+      "aged brass tray, faint patina",
+      "marigold and rose petals, sparse - two or three, not a heap",
+      "unpolished plaster wall as backdrop"
+    ],
+    "styling_rules": [
+      "Model is present but subordinate - jaw, ear, nape, hands only. No full face hero.",
+      "Skin is Indian, warm undertone, minimal visible makeup, no glossy beauty finish.",
+      "One jewellery hero per frame. No necklace or maangtikka competing with the chandbali.",
+      "No text-on-screen clutter: three cards total."
+    ],
+    "banned": [
+      "kinetic/impact camera language (crash-outs, shatter push-throughs, whip pans, speed ramps)",
+      "cool or neutral white grading",
+      "confetti, glitter overlays, sparkle particle FX",
+      "stock 'Indian wedding' cliches: dhol, baraat, drone over mandap",
+      "voiceover of any kind",
+      "visible brand logo before the final card"
+    ]
+  },
+  "pipeline": {
+    "gates": "Stage A and Stage B are cheap image gates and both need a human sign-off before money is spent on Stage C video.",
+    "stage_a": {
+      "name": "Stage A - Moodboard",
+      "purpose": "Lock look, palette and lighting on one cheap image before any panel work.",
+      "model": "gpt_image_2",
+      "params": {
+        "aspect_ratio": "1:1",
+        "quality": "high",
+        "n": 1
+      },
+      "output": "One 2x2 quadrant board, four distinct directions, no text baked into the image.",
+      "prompt": "Editorial jewellery moodboard, 2x2 grid of four separate still frames, no text, no captions, no borders. Subject in all four: a pair of Indian polki chandbali earrings - uncut diamonds in closed 22k-tone gold kundan settings, crescent chandbali silhouette, seed-pearl drop fringe, visible hand-set irregularity. Strict palette: deep maroon #5C1A22, antique gold #C9A227, warm ivory #F2E6D2. Single soft warm directional key from camera-left at 3200K, deep unlit falloff camera-right, one controlled specular kick on the diamond facets. Quadrant 1 (top-left): the pair lying on crushed raw maroon silk, overhead flat-lay, two rose petals, aged brass edge entering frame. Quadrant 2 (top-right): extreme macro on a single earring's polki facets and gold granulation, shallow depth, background dissolved to warm ivory. Quadrant 3 (bottom-left): three-quarter profile of an Indian bride's ear and jaw, warm undertone skin, minimal makeup, the chandbali worn and at rest, unpolished plaster wall behind. Quadrant 4 (bottom-right): the earring held between two henna-marked fingertips against a tissue-weave sari, diya glow as warm secondary bounce. Editorial campaign-still photography, medium-format feel, fine natural grain, no glitter overlay, no sparkle FX, no logo.",
+      "human_gate": "Producer picks ONE quadrant as the master reference. Do not proceed on 'all four look nice'. The picked quadrant's lighting and background become law for Stage B.",
+      "est_cost": "~7 credits"
+    },
+    "stage_b": {
+      "name": "Stage B - Storyboard stills",
+      "purpose": "Generate the five panel stills. These are not just a review artefact - each still is the start frame handed to Stage C.",
+      "model": "gpt_image_2",
+      "params": {
+        "aspect_ratio": "9:16",
+        "quality": "high",
+        "n": 1,
+        "reference_images": ["stage_a_selected_quadrant"]
+      },
+      "output_contract": "FIVE individual 9:16 stills, one call per panel, plus one optional 5-up contact sheet for the producer's approval email. The individual stills are mandatory - a grid cannot be used as an image-to-video start frame.",
+      "shared_prompt_suffix": "Palette locked to deep maroon #5C1A22, antique gold #C9A227, warm ivory #F2E6D2. Single soft warm directional key from camera-left 3200K, deep falloff camera-right, one specular kick on the polki facets. Editorial campaign still, medium-format feel, fine natural grain. 9:16 vertical. No text, no logo, no glitter or sparkle overlay.",
+      "human_gate": "Sign-off needed on: (1) the earrings look like the same pair in all five panels, (2) scale reads correctly, (3) no second piece of jewellery has crept in.",
+      "est_cost": "~7 credits x 5 panels = ~35 credits"
+    },
+    "stage_c": {
+      "name": "Stage C - Video",
+      "purpose": "Animate each approved still into a 3s clip. Five clips, cut together by the producer.",
+      "model": "seedance_pro_image_to_video",
+      "fallback_model": "kling_2_5_image_to_video",
+      "params_per_clip": {
+        "start_frame": "the matching Stage B panel still",
+        "duration_s": 3,
+        "resolution": "1080p",
+        "aspect_ratio": "9:16",
+        "motion_strength": "low",
+        "camera_control": "as specified per panel"
+      },
+      "hard_rules": [
+        "Set duration explicitly on every call - endpoints default short and you will get 8x2s clips you cannot cut to music.",
+        "One camera move per clip. No compound moves.",
+        "Motion strength stays low: the jewellery must not warp, and polki facets are the first thing a high-motion model destroys.",
+        "Do not let the model generate audio. Audio is a separate music pass in the edit."
+      ],
+      "est_cost": "~135 credits per clip x 5 = ~675 credits, plus one reroll budget of ~270 credits (2 clips) = ~945 credits worst case"
+    }
+  },
+  "storyboard": {
+    "panel_count": 5,
+    "panel_duration_s": 3,
+    "total_s": 15,
+    "transition_count": 4,
+    "text_cards": "P01, P03, P05 only",
+    "panels": [
+      {
+        "id": "P01",
+        "role": "hook / object",
+        "duration_s": 3,
+        "shot": "Overhead flat-lay. The pair of chandbalis on crushed deep maroon raw silk, aged brass tray edge cutting the top third, two rose petals.",
+        "camera_move": "SLOW PUSH IN",
+        "motion_notes": "Very slow 6% push toward the left earring. Silk fibres catch a faint breath of air. Nothing else moves.",
+        "on_screen_text": {
+          "line": "Some things are worn once.",
+          "placement": "lower third, inside safe area",
+          "type_treatment": "high-contrast serif, warm ivory #F2E6D2, letter-spaced, no drop shadow"
+        },
+        "image_prompt": "Overhead flat-lay, vertical 9:16. A pair of Indian polki chandbali earrings resting on crushed deep maroon raw silk - uncut diamonds in closed 22k-tone gold kundan settings, crescent silhouette, seed-pearl drop fringe, visible hand-set irregularity. Aged brass tray edge with faint patina entering the top third of frame. Two rose petals, sparse, off-centre. Real scale, 6cm drop, reads as fine jewellery not costume."
+      },
+      {
+        "id": "P02",
+        "role": "craft proof",
+        "duration_s": 3,
+        "shot": "Extreme macro on one earring - polki facets, gold granulation, the join where the dome articulates.",
+        "camera_move": "MACRO DRIFT LEFT",
+        "motion_notes": "Lateral drift of a few millimetres so the specular kick travels across two facets. Focus stays locked.",
+        "on_screen_text": null,
+        "image_prompt": "Extreme macro, vertical 9:16. A single Indian polki chandbali earring filling frame - uncut diamond facets in closed gold kundan settings, hand-hammered 22k-tone gold granulation, the articulated join between crescent and lower dome. Razor-shallow depth of field, background dissolved to warm ivory. One controlled specular kick reading across two facets. Every tool mark and irregularity visible."
+      },
+      {
+        "id": "P03",
+        "role": "human turn",
+        "duration_s": 3,
+        "shot": "Three-quarter profile - Indian bride's ear, jaw and nape, the chandbali worn and at rest. Unpolished plaster wall behind.",
+        "camera_move": "SLOW ARC RIGHT",
+        "motion_notes": "Slight arc so the earring's fringe sways once and settles. She does not turn to camera. No full face.",
+        "on_screen_text": {
+          "line": "Polki. Uncut. Unrepeatable.",
+          "placement": "upper-middle, right of her head, inside safe area",
+          "type_treatment": "same serif, warm ivory, one line only"
+        },
+        "image_prompt": "Three-quarter rear-profile portrait, vertical 9:16. Indian bride's ear, jawline and nape, warm undertone skin, minimal makeup, hair pulled back with a few loose strands. She wears one polki chandbali earring, at rest, seed-pearl fringe hanging true. Face is turned away - no full face, no eye contact. Unpolished warm plaster wall behind, deep falloff camera-right. No necklace, no maangtikka, no second jewellery piece."
+      },
+      {
+        "id": "P04",
+        "role": "context / ritual",
+        "duration_s": 3,
+        "shot": "The earring held between two henna-marked fingertips against a tissue-weave sari, diya flame out of focus behind as warm bounce.",
+        "camera_move": "STATIC HOLD",
+        "motion_notes": "Camera locked. The only motion is the out-of-focus diya flame breathing and a faint tremor in the held earring.",
+        "on_screen_text": null,
+        "image_prompt": "Vertical 9:16, medium close. Two henna-marked fingertips holding a single polki chandbali earring up against a gold tissue-weave sari. An out-of-focus diya flame behind camera-left as warm secondary bounce, never the key light. Warm undertone skin, no nail polish. Sparse, quiet, no petals, no props beyond the sari and the flame."
+      },
+      {
+        "id": "P05",
+        "role": "close / brand",
+        "duration_s": 3,
+        "shot": "Return to the flat-lay geometry of P01 but tighter and re-dressed - the pair, brass tray, negative space camera-right held clear for the end card.",
+        "camera_move": "SLOW PULL BACK",
+        "motion_notes": "Reverse of P01 so the reel loops cleanly back to frame one on Instagram's auto-repeat. Ends on stillness for the last 0.8s.",
+        "on_screen_text": {
+          "line": "The Chandbali Edit — wedding season, now open.",
+          "placement": "camera-right negative space, plus logo lockup beneath",
+          "type_treatment": "serif, antique gold #C9A227 on maroon, logo lockup only appears here"
+        },
+        "image_prompt": "Overhead flat-lay, vertical 9:16, tighter than the opening. The pair of polki chandbali earrings on crushed deep maroon raw silk, aged brass tray beneath, one rose petal. Deliberate empty negative space in the camera-right third of frame for typography. Same key light and palette as the opening frame so the two match for a seamless loop."
+      }
+    ],
+    "transitions": [
+      { "from": "P01", "to": "P02", "type": "MATCH CUT", "note": "Cut on the specular kick - the highlight on the flat-lay becomes the highlight on the macro facet." },
+      { "from": "P02", "to": "P03", "type": "SOFT DISSOLVE", "note": "6-frame dissolve. The one soft transition in the reel - it earns the move from object to human." },
+      { "from": "P03", "to": "P04", "type": "HARD CUT", "note": "Straight cut on the fringe settling." },
+      { "from": "P04", "to": "P05", "type": "HARD CUT", "note": "Straight cut. No dissolve into the end card - it should land." }
+    ]
+  },
+  "audio": {
+    "approach": "Music-led, added in the edit. Do not let Stage C generate audio.",
+    "bed": "Solo sarangi or sarod, single sustained phrase, no percussion for the first 9s. A soft tabla or kanjira pulse enters under P04 and carries the end card.",
+    "sfx_layer": [
+      "silk shifting under the earrings",
+      "a single faint metallic tick as the pearl fringe swings in P03",
+      "diya flame flutter, very low in the mix"
+    ],
+    "no": "No voiceover. No trending audio. No dhol.",
+    "sync_notes": "Cut P01>P02 on the first beat of the sarangi phrase. Land the end-card type on the tabla entry."
+  },
+  "cost_estimate": {
+    "currency": "credits",
+    "stage_a": 7,
+    "stage_b": 35,
+    "stage_c_base": 675,
+    "stage_c_reroll_reserve": 270,
+    "total_planned": 717,
+    "total_worst_case": 987,
+    "caveat": "Credit rates are from the plan author's working assumptions, not a live quote. Producer should confirm per-call pricing in the Higgsfield console before approving the Stage C batch - Stage C is roughly 95% of spend, which is exactly why Stage A and B gates exist."
+  },
+  "producer_checklist": [
+    "Confirm live Higgsfield model IDs for gpt_image_2 and the chosen image-to-video model before submitting anything.",
+    "Run Stage A. Get a written pick of ONE quadrant from the creative lead.",
+    "Run Stage B as five separate calls with the picked quadrant attached as reference. Save each still with its panel ID in the filename.",
+    "Approval pass on the five stills: same pair, correct scale, one hero piece per frame, palette intact.",
+    "Run Stage C one clip at a time, not as a batch - review clip 1 for facet warping before spending on the remaining four.",
+    "Assemble in the NLE at 1080x1920. Add the four transitions, three text cards and the audio bed there, not in the model.",
+    "Loop check: play the reel three times through and confirm P05's last frame reads into P01's first frame.",
+    "Legal/claims check on the end-card copy before publish."
+  ]
+}

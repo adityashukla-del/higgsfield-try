@@ -1,0 +1,97 @@
+{
+  "flow": "editorial",
+  "passed": 18,
+  "total": 18,
+  "expectations": [
+    {
+      "text": "Routes to editorial-flow",
+      "passed": true,
+      "evidence": "editorial-flowx3 vs highmd-flowx0"
+    },
+    {
+      "text": "Duration is 10s",
+      "passed": true,
+      "evidence": "found {10}"
+    },
+    {
+      "text": "Exactly 4 panels",
+      "passed": true,
+      "evidence": "4 panels"
+    },
+    {
+      "text": "Panels contiguous at 2.5s each",
+      "passed": true,
+      "evidence": "[[0.0, 2.5], [2.5, 5.0], [5.0, 7.5], [7.5, 10.0]]"
+    },
+    {
+      "text": "Exactly 3 transitions",
+      "passed": true,
+      "evidence": "3: [\"EDITORIAL MATCH-ON-FORM (E01\u2192E02) \u2014 the chandbali's crescent arc matches into the stone bezel's curve\", 'CAUSTIC WIPE (E02\u2192E03) \u2014 the travelling caustic smear wipes frame and lands as a jaali slat on skin', 'NEGATIVE-SPACE SLIDE (E03\u2192E04) \u2014 the empty bone-toned field above the shoulder slides across into the centered tray']"
+    },
+    {
+      "text": "palette_lock has exactly 3 hexes",
+      "passed": true,
+      "evidence": "['#2B1512', '#C6A15B', '#E3D8C6']"
+    },
+    {
+      "text": "No foreign camera moves leak in from the sibling flow",
+      "passed": true,
+      "evidence": "clean"
+    },
+    {
+      "text": "Every panel's camera uses the flow's closed vocabulary",
+      "passed": true,
+      "evidence": "all recognised"
+    },
+    {
+      "text": "Camera vocabulary reused densely (distinct moves \u2264 0.75 \u00d7 slots)",
+      "passed": true,
+      "evidence": "5 distinct across 8 slots"
+    },
+    {
+      "text": "At least two seams are true handoffs (trailing move leads a later panel)",
+      "passed": true,
+      "evidence": "3/3 seams hand off"
+    },
+    {
+      "text": "On-screen text on panels [1, 3] only",
+      "passed": true,
+      "evidence": "text on [1, 3]"
+    },
+    {
+      "text": "Audio brief carries explicit bans",
+      "passed": true,
+      "evidence": "found ban language"
+    },
+    {
+      "text": "720p and 9:16 delivery",
+      "passed": true,
+      "evidence": "720p=True 9:16=True"
+    },
+    {
+      "text": "Stage B emits per-panel stills used as Stage C references",
+      "passed": true,
+      "evidence": "stills+references present"
+    },
+    {
+      "text": "Four role-tagged references passed to Stage C",
+      "passed": true,
+      "evidence": "ref lists: [4]"
+    },
+    {
+      "text": "HR-3b, HR-7 and HR-8 applied",
+      "passed": true,
+      "evidence": "all present"
+    },
+    {
+      "text": "Cost split into credits and USD",
+      "passed": true,
+      "evidence": "usd/$ present"
+    },
+    {
+      "text": "Uses specific Indian material vocabulary",
+      "passed": true,
+      "evidence": "['kundan', 'polki', 'banarasi', 'khadi', 'jaali', 'chandbali', 'lime plaster']"
+    }
+  ]
+}

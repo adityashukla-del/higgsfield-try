@@ -1,0 +1,11 @@
+{
+  "eval_id": 2,
+  "eval_name": "ambiguous-subject-routing",
+  "prompt": "i want a reel for a handmade brass watch we're selling. 6 panels, make it look premium",
+  "assertions": [
+    "Recognises the subject is ambiguous between kinetic and editorial temperament",
+    "Asks which temperament the user wants instead of silently picking one",
+    "Does not produce a committed full run JSON before that question is answered",
+    "Notes that 6 panels implies highMD-flow, since editorial-flow caps at 4 panels under the 10s ceiling"
+  ]
+}

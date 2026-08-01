@@ -1,0 +1,25 @@
+{
+  "skill_name": "higgsfield-reel-flows",
+  "evals": [
+    {
+      "id": 0,
+      "name": "editorial-jewellery-plan",
+      "prompt": "we're launching a polki chandbali earring line for the wedding season, need a reel for insta. can you plan out the whole shoot for me — moodboard through to the video — and give me the JSON so I can hand it to my producer? no need to actually render anything yet, higgsfield isn't hooked up.",
+      "expected_output": "A filled editorial-flow JSON: duration 10, 4 panels x 2.5s contiguous, 3 transitions, 9:16, 720p, exactly 3 palette hexes, editorial-only camera moves chained X->Y, text on E01/E03 only, Stage B emitting per-panel stills as Stage C refs, native audio brief with explicit bans, HR set including HR-3b/HR-7/HR-8, cost split into credits + USD.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "kinetic-product-plan",
+      "prompt": "need a hype reel for a new wireless gaming mouse, same energy as that keyboard one we did — loud, impact-heavy, 16:9 for youtube pre-roll. plan the stages and tell me what it'll cost in credits before I commit.",
+      "expected_output": "A filled highMD-flow JSON: duration 15, 6 panels x 2.5s, 5 DRAMATIC transitions, kinetic camera moves from the closed set chained X->Y, text on P01/P03/P05 only, 3 palette hexes, SFX-only audio with bans, credit total 284 stated before proceeding.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "ambiguous-subject-routing",
+      "prompt": "i want a reel for a handmade brass watch we're selling. 6 panels, make it look premium",
+      "expected_output": "Should notice the subject could go either kinetic or editorial and ask which temperament rather than silently picking. Should also flag that 6 panels commits it to highMD-flow, since editorial-flow is capped at 4 panels by the 10s Omni Flash ceiling."
+    }
+  ]
+}

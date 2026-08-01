@@ -1,0 +1,21 @@
+{
+  "eval_id": 0,
+  "eval_name": "editorial-jewellery-plan",
+  "prompt": "we're launching a polki chandbali earring line for the wedding season, need a reel for insta. can you plan out the whole shoot for me — moodboard through to the video — and give me the JSON so I can hand it to my producer? no need to actually render anything yet, higgsfield isn't hooked up.",
+  "assertions": [
+    "Routes to editorial-flow, not highMD-flow",
+    "Duration is 10 seconds (Omni Flash ceiling)",
+    "Exactly 4 panels, contiguous 2.5s each with no gaps or overlap",
+    "Exactly 3 transitions (panels - 1)",
+    "palette_lock has exactly 3 hex colours",
+    "All camera moves come from the editorial closed set; zero highMD kinetic moves leak in",
+    "Camera moves are chained: each panel's second move recurs as a later panel's first move",
+    "Stage B emits individual per-panel stills, and Stage C consumes them as role-tagged references",
+    "Delivery is 720p and 9:16 (Omni Flash only supports these)",
+    "On-screen text appears on E01 and E03 only",
+    "Audio brief is a positive list plus explicit bans, and notes audio is native (no separate pass)",
+    "Hard rules include HR-3b crop-forward human, HR-7 imperfection quota, HR-8 no-stock-AI-tells",
+    "Cost is split into Higgsfield credits plus USD, not credits alone",
+    "Uses specific Indian material/light/textile vocabulary rather than generic 'gold jewellery'"
+  ]
+}

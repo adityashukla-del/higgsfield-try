@@ -1,0 +1,112 @@
+{
+  "_note": "PLAN ONLY — nothing rendered, no credits spent. Higgsfield MCP is not connected in this session. `style` and `palette_lock` are marked PROVISIONAL because in highMD-flow they are written AFTER the Stage A quadrant pick; the values below are the intended direction, to be overwritten from the picked quadrant's prose.",
+  "workflow": "highMD-flow",
+  "project": "wireless gaming mouse kinetic reel",
+  "style": "PROVISIONAL (finalize from Stage A pick) — black/cyan brutalist, hyperkinetic, graphite-shatter impact energy, graffiti typography",
+  "duration": 15,
+  "aspect_ratio": "16:9",
+  "resolution": "1080p",
+  "model": "seedance_2_0",
+  "stages": [
+    {
+      "stage": "A — Foundation moodboard",
+      "tool": "higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "prompt": "behance / dribbble style design, 2026 motion design vibe. 4 DIFFERENT motion design styles in a 2x2 grid. HIGH MOTION mode: CGI commercial register, kinetic energy, peak-action. Subject: wireless gaming mouse, tech accessory, premium esports gear.",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "job_id": null,
+      "picked_frame": "PENDING HUMAN PICK — record as <QUADRANT> (<prose description of the picked style>)",
+      "credit_cost": 7
+    },
+    {
+      "stage": "B — 6-panel storyboard",
+      "tool": "higgsfield_enhancer (flow: highMD-board) + higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "foundation_source": "moodboard-pick",
+      "foundation_position": "PENDING (quadrant from Stage A)",
+      "panels": [
+        {
+          "id": "P01",
+          "time": "0.0–2.5s",
+          "content": "CRASH-OUT REVEAL: mouse bursts through a cracked graphite slab + cyan energy blast",
+          "text": "CLICK MODE",
+          "camera": "CRASH-OUT REVEAL → VERTIGO PULL"
+        },
+        {
+          "id": "P02",
+          "time": "2.5–5.0s",
+          "content": "SHATTER PUSH-THROUGH: underside profile — sensor eye and glide skates — inside a fractured graphite cavity",
+          "text": null,
+          "camera": "DROP-DIVE PAST → HYPERKINETIC ORBITAL SWEEP"
+        },
+        {
+          "id": "P03",
+          "time": "5.0–7.5s",
+          "content": "Extreme macro: main click + scroll wheel firing, cyan shockwave splatter off the switch",
+          "text": "CLICK. SHATTER.",
+          "camera": "MATCH-FRAME SWING → SHATTER PUSH-THROUGH"
+        },
+        {
+          "id": "P04",
+          "time": "7.5–10.0s",
+          "content": "DROP-DIVE PAST: top-down plunge as the mouse rockets through a graphite debris storm",
+          "text": null,
+          "camera": "WHIP-PAN SMEAR → VERTIGO PULL"
+        },
+        {
+          "id": "P05",
+          "time": "10.0–12.5s",
+          "content": "HYPERKINETIC ORBITAL SWEEP: 3/4 hero view, graffiti arc rings tracking the cable-free silhouette",
+          "text": "NO WIRES.",
+          "camera": "HYPERKINETIC ORBITAL SWEEP → CRASH-OUT REVEAL"
+        },
+        {
+          "id": "P06",
+          "time": "12.5–15.0s",
+          "content": "VERTIGO PULL: final hero mouse centered, shattered graphite crown framing it",
+          "text": null,
+          "camera": "SHATTER PUSH-THROUGH → micro-stutter settle, tail freeze"
+        }
+      ],
+      "palette_lock": ["#0A0A0C", "#00E5FF", "#EDEDED"],
+      "palette_lock_status": "PROVISIONAL — pull the 3 real hexes (ink / accent / paper) from the picked quadrant",
+      "job_id": null,
+      "credit_cost": 7
+    },
+    {
+      "stage": "C — Seedance video variants",
+      "tool": "higgsfield_enhancer (flow: highMD-clip) + higgsfield_generate_video",
+      "model": "seedance_2_0",
+      "variant_count": 2,
+      "transitions": [
+        "DRAMATIC COLLAPSE (P01→P02)",
+        "DRAMATIC LIGHT SWEEP (P02→P03)",
+        "DRAMATIC OBJECT MORPH (P03→P04)",
+        "DRAMATIC PARTICLE DISSOLVE (P04→P05)",
+        "DRAMATIC UNFURL (P05→P06)"
+      ],
+      "audio": "SFX-only: bass impacts, sharp click snaps, stone/graphite cracks, whooshes, low rumble, particle hiss. No music, no voiceover.",
+      "job_ids": [],
+      "credit_cost_per_variant": 135,
+      "total_stage_credits": 270
+    }
+  ],
+  "total_credits": 284,
+  "credit_breakdown": {
+    "stage_a_moodboard": 7,
+    "stage_b_storyboard": 7,
+    "stage_c_2_variants": 270,
+    "gate_spend_before_any_render": 14,
+    "total": 284
+  },
+  "hard_rules_applied": [
+    "HR-2 MIN-TEXT: all on-screen text ≥ headline cap-height",
+    "HR-3 REALISM BAN: no photoreal humans",
+    "HR-5 Named camera moves per shot",
+    "HR-6 Match-cut morphs between shots (no cross-fades)",
+    "HR-9 Strict 3-color palette lock",
+    "HR-10 Tail freeze on final 1.3s"
+  ],
+  "status": "planned — awaiting go-ahead on Stage A (7 credits)"
+}

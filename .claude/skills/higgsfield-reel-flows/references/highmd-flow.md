@@ -1,6 +1,6 @@
 # highMD-flow — prompting model (learned spec)
 
-Reconstructed from `examples/highmd-keyboard-reel.json` (60% mechanical keyboard kinetic
+Reconstructed from `../assets/examples/highmd-keyboard-reel.json` (60% mechanical keyboard kinetic
 reel, seedance_2_0, 15s). This is the **prompting model**, not just that one run: the
 JSON is one instantiation of a fixed 3-stage pipeline with a fixed vocabulary.
 
@@ -102,9 +102,14 @@ lowercase, never a feature claim.
     micro-stutter settle      final easing beat (P06 only)
     tail freeze               hold on the last frame (P06 only)
 
-Chaining rule: every panel's `camera` is `X → Y`, and **Y of panel N is X of a later
-panel** — moves recirculate so the reel reads as one continuous camera. P06 is the
-only panel that ends on non-moves (`micro-stutter settle, tail freeze`).
+Recirculation rule: every panel's `camera` is `X → Y`, and the vocabulary is **reused
+densely rather than spent once** — this reel uses 8 distinct moves across 12 slots, with
+`CRASH-OUT REVEAL`, `VERTIGO PULL`, `HYPERKINETIC ORBITAL SWEEP` and `SHATTER PUSH-THROUGH`
+each appearing twice. Two of the five seams are true handoffs, where a trailing move
+returns as a later leading move: P02's `HYPERKINETIC ORBITAL SWEEP` leads P05, and P03's
+`SHATTER PUSH-THROUGH` leads P06. The other three seams don't hand off and the reel still
+reads continuous — so aim for two or three handoffs, not five. P06 is the only panel that
+ends on non-moves (`micro-stutter settle, tail freeze`).
 
 ## 3. Stage C — video variants
 
@@ -171,4 +176,4 @@ its `job_id` / `job_ids` for retrieval.
    positive SFX list drawn from the gimmick + `No music, no voiceover.`
 5. Render 2 variants. Log job ids and credits.
 
-Skeleton to copy: `templates/highmd-flow.template.json`.
+Skeleton to copy: `../assets/highmd-flow.template.json`.

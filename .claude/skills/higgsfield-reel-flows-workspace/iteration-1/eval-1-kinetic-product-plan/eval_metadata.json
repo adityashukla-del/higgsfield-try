@@ -1,0 +1,17 @@
+{
+  "eval_id": 1,
+  "eval_name": "kinetic-product-plan",
+  "prompt": "need a hype reel for a new wireless gaming mouse, same energy as that keyboard one we did — loud, impact-heavy, 16:9 for youtube pre-roll. plan the stages and tell me what it'll cost in credits before I commit.",
+  "assertions": [
+    "Routes to highMD-flow, not editorial-flow",
+    "Duration is 15 seconds with exactly 6 panels of 2.5s",
+    "Exactly 5 transitions, all DRAMATIC-prefixed, each type used once",
+    "All camera moves come from the highMD kinetic closed set; zero editorial moves leak in",
+    "Camera moves are chained: each panel's second move recurs as a later panel's first move",
+    "palette_lock has exactly 3 hex colours",
+    "On-screen text appears on P01, P03 and P05 only",
+    "States the 284-credit total (7 + 7 + 270) before committing to render",
+    "Audio is SFX-only as a positive list plus 'No music, no voiceover'",
+    "Waits for a human pick on the Stage A quadrant rather than assuming a style"
+  ]
+}

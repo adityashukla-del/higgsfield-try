@@ -105,8 +105,11 @@ imperative bark, never a feature claim, never a price.
     LATERAL DOLLY GLIDE       TILT-DOWN SETTLE           PARALLAX ORBIT (quarter-speed)
     BREATH HOLD               SKIN-GRAZE TRACK           tail freeze
 
-Chaining discipline is inherited: every panel is `X → Y`, and Y recirculates as a later
-panel's X so the reel reads as one continuous camera. E04 ends `BREATH HOLD → tail freeze`.
+Recirculation discipline is inherited: every panel is `X → Y`, and moves are reused across
+the reel rather than spent once. At four panels there are 8 slots, so target ~5–6 distinct
+moves with **at least one true handoff** — a trailing move returning as a later leading
+move. Don't force a handoff at every seam; highMD's source reel manages only two of five
+and still reads continuous. E04 ends `BREATH HOLD → tail freeze`.
 `CRASH-OUT REVEAL`, `SHATTER PUSH-THROUGH`, `WHIP-PAN SMEAR` and the rest of the highMD
 set are **banned here** — they read as ad-tech, not editorial.
 
@@ -192,4 +195,4 @@ output is only as art-directed as B2.
 4. Stage C → 4 role-tagged refs, `duration: 10`, 3 match cuts, diegetic audio brief, 2 variants.
 5. Log endpoint response ids and actual billed cost.
 
-Skeleton: `templates/editorial-flow.template.json`.
+Skeleton: `../assets/editorial-flow.template.json`.

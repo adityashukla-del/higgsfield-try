@@ -1,0 +1,97 @@
+{
+  "flow": "editorial",
+  "passed": 6,
+  "total": 18,
+  "expectations": [
+    {
+      "text": "Routes to editorial-flow",
+      "passed": false,
+      "evidence": "editorial-flowx0 vs highmd-flowx0"
+    },
+    {
+      "text": "Duration is 10s",
+      "passed": false,
+      "evidence": "found none"
+    },
+    {
+      "text": "Exactly 4 panels",
+      "passed": false,
+      "evidence": "0 panels"
+    },
+    {
+      "text": "Panels contiguous at 2.5s each",
+      "passed": false,
+      "evidence": "[]"
+    },
+    {
+      "text": "Exactly 3 transitions",
+      "passed": false,
+      "evidence": "0: []"
+    },
+    {
+      "text": "palette_lock has exactly 3 hexes",
+      "passed": false,
+      "evidence": "[]"
+    },
+    {
+      "text": "No foreign camera moves leak in from the sibling flow",
+      "passed": true,
+      "evidence": "clean"
+    },
+    {
+      "text": "Every panel's camera uses the flow's closed vocabulary",
+      "passed": true,
+      "evidence": "all recognised"
+    },
+    {
+      "text": "Camera vocabulary reused densely (distinct moves \u2264 0.75 \u00d7 slots)",
+      "passed": false,
+      "evidence": "0 distinct across 0 slots"
+    },
+    {
+      "text": "At least two seams are true handoffs (trailing move leads a later panel)",
+      "passed": false,
+      "evidence": "0/0 seams hand off"
+    },
+    {
+      "text": "On-screen text on panels [1, 3] only",
+      "passed": false,
+      "evidence": "text on []"
+    },
+    {
+      "text": "Audio brief carries explicit bans",
+      "passed": true,
+      "evidence": "found ban language"
+    },
+    {
+      "text": "720p and 9:16 delivery",
+      "passed": false,
+      "evidence": "720p=False 9:16=True"
+    },
+    {
+      "text": "Stage B emits per-panel stills used as Stage C references",
+      "passed": true,
+      "evidence": "stills+references present"
+    },
+    {
+      "text": "Four role-tagged references passed to Stage C",
+      "passed": true,
+      "evidence": "ref lists: [5]"
+    },
+    {
+      "text": "HR-3b, HR-7 and HR-8 applied",
+      "passed": false,
+      "evidence": "['hr-3b', 'hr-7', 'hr-8']"
+    },
+    {
+      "text": "Cost split into credits and USD",
+      "passed": false,
+      "evidence": "no usd"
+    },
+    {
+      "text": "Uses specific Indian material vocabulary",
+      "passed": true,
+      "evidence": "['kundan', 'polki', 'chandbali']"
+    }
+  ]
+}
