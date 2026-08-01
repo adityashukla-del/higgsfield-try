@@ -1,0 +1,183 @@
+{
+  "workflow": "editorial-flow",
+  "variant": "character-led (§7)",
+  "project": "Zinora Jewels Rakhi Indian editorial jewellery reel",
+  "register": "ad creative",
+  "product": {
+    "name": "Traditional Gold-Plated Necklace Set with Earrings",
+    "brand": "Zinora Jewels",
+    "pdp": "https://zinorajewels.com/Traditional-Gold-Plated-Necklace-Set-with-Earrings/catalogue/bB9kRoo_/bcZPtpBT",
+    "price_inr": 549,
+    "mrp_inr": 999,
+    "listing_photo": "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:w-1600,fo-auto/69833c6e6608d2227e309cf9/cat_img/Y_84_PURPLE_1774351463579_288d8t1mrbvuf38.jpg",
+    "photos_found": 1,
+    "note": "PDP scraped with a browser UA; the JS gallery exposes exactly one cat_img asset (1600x2868). No alternate angles available, so the single listing photo is the sole product anchor.",
+    "construction": "Fine gold-plated chain of small oval gold links alternating with tiny round white pearls and small pale bezel-set stones; ONE round flat medallion ~thumbnail-wide, densely set with small deep ruby-red stones in concentric rings around a larger ruby-red teardrop, scalloped gold edge, ONE white pearl drop beneath. Matching ruby-red cluster earrings with one pearl drop each. Gold-plated brass, bright-cut synthetic stones, faux pearls. NOT a wide ruby collar, NOT kundan, NOT uncut polki."
+  },
+  "register_swap": {
+    "rule": "editorial-flow.md §6 final caveat",
+    "reason": "Rs.549 gold-plated brass with CZ and faux pearls. The default kundan/polki/jadau/banarasi + brass-lamp register would render costume jewellery as heirloom goldwork and collide with HR-4 CRAFT-TRUTH.",
+    "substituted": "Contemporary-minimal: lime plaster, chanderi and raw cotton, unglazed terracotta, flat north-window daylight, honest bright-cut sparkle rather than uncut-stone depth. Every hard rule kept as-is."
+  },
+  "style": "pale lime-plaster / sage-olive / gold-plate contemporary minimal, slow-cinema restraint, north-window daylight sliding across bright-cut ruby stones and a single pearl drop, thin didone serif with Devanagari counterpart",
+  "light_lock": "single soft north-window daylight from camera left, gentle falloff right",
+  "ground_lock": "pale lime-plaster wall with sage-olive chanderi drape",
+  "rakhi_cue": "A coiled red-and-gold cotton rakhi thread on an unglazed terracotta dish, far out of focus on the plaster ledge in E01 only. Deliberately not marigold/diya shorthand (HR-8).",
+  "duration": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "run_overrides": [
+    "Stage C renders 1 variant, not 2",
+    "B2 stills generated in PARALLEL (ThreadPoolExecutor, 4 workers)",
+    "Audio brief replaced: warm sitar/tanpura-led instrumental score synced to the cuts with swells on each transition, sparse diegetic underneath. Departs from the doc's sparse-diegetic-only default.",
+    "Stage A quality medium, character sheet + B2 stills quality high",
+    "No gate between B2 and Stage C",
+    "No logo, CTA or price baked into any generation - post only"
+  ],
+  "stages": [
+    {
+      "stage": "A - Foundation moodboard",
+      "endpoint": "openai/gpt-image-2",
+      "image_size": "landscape_4_3",
+      "quality": "medium",
+      "runs": [
+        {
+          "id": "019fbcd1-c8b0-7350-a8fe-bae4610cce57",
+          "which": "product-led board (superseded when the run switched to character-led)",
+          "file": "stage-a/moodboard_productled.png"
+        },
+        {
+          "id": "019fbcd3-7f24-7010-bc39-8bdcfb9cb893",
+          "which": "character-led board, in use",
+          "file": "stage-a/moodboard.png",
+          "url": "https://v3b.fal.media/files/b/0aa49404/AoYK5sqNngAMc31ja_3Ia_3HBL9tYR.png"
+        }
+      ],
+      "picked_frame": "BOTTOM-RIGHT (sage-olive chanderi drape over a warm bone blouse, hair in a low loose bun, back-three-quarter framing, pale lime-plaster wall, soft single-source daylight from camera left - the cleanest neckline read of the four)",
+      "est_cost_usd": 0.10
+    },
+    {
+      "stage": "GATE 2 - character source",
+      "chosen": "C - cast in-flow",
+      "note": "No upload supplied, so no likeness-rights question arises. persona-factory not used. The listing photo's own model was deliberately NOT used as the identity anchor - it depicts the product, and per §7b one anchor answers one question."
+    },
+    {
+      "stage": "Character sheet - 3 shots, studio ground, NO product",
+      "endpoint": "openai/gpt-image-2",
+      "image_size": "landscape_16_9",
+      "quality": "high",
+      "job_id": "sheet.py run, see character/result.json",
+      "url": "https://v3b.fal.media/files/b/0aa4940a/5XmzrUx5N15KTRFUEFXR__uNpOFZQn.png",
+      "file": "character/character-sheet.png",
+      "identity": "Indian woman, late twenties, warm medium-brown skin, oval face with softly squared jaw, straight nose with slightly rounded tip, full unarched dark brows set close to the eye, dark brown eyes with the left fractionally lower, small mole on the right cheek, thick slightly wavy black hair in a low loose bun with temple flyaways.",
+      "attempts": 1,
+      "est_cost_usd": 0.19
+    },
+    {
+      "stage": "B - 4 character-led stills via /edit (no contact sheet, §7)",
+      "endpoint": "openai/gpt-image-2/edit",
+      "image_size": "portrait_16_9",
+      "quality": "high",
+      "anchors": ["Stage A bottom-right quadrant", "character sheet (identity only)", "listing photo (product only)"],
+      "execution": "parallel, 4 workers",
+      "panels": [
+        {
+          "id": "E01",
+          "time": "0.0-2.5s",
+          "content": "CHARACTER ESTABLISH: three-quarters turned away beside the lime-plaster wall, sage-olive chanderi over warm bone, looking down and away. Necklace worn and visible but not yet the subject. Rakhi thread coiled out of focus on the ledge. Flaw: a loose thread trailing from the chanderi edge.",
+          "text": "RAKHI",
+          "camera": "SLOW PUSH-IN -> RACK-FOCUS REVEAL"
+        },
+        {
+          "id": "E02",
+          "time": "2.5-5.0s",
+          "content": "MACRO AGAINST SKIN: the ruby-red medallion and pearl drop resting at the collarbone, window daylight sliding across the bright-cut stones and the scalloped gold edge. Flaw: visible pores and one stray hair across the chain.",
+          "text": null,
+          "camera": "CREEPING MACRO DRIFT -> SKIN-GRAZE TRACK"
+        },
+        {
+          "id": "E03",
+          "time": "5.0-7.5s",
+          "content": "GESTURE: two fingers rise to rest on the medallion, head turning gently toward the window light, unposed, not smiling. Flaw: chanderi slipped asymmetric at the shoulder.",
+          "text": "WORN, NOT KEPT",
+          "camera": "SKIN-GRAZE TRACK -> SLOW PUSH-IN"
+        },
+        {
+          "id": "E04",
+          "time": "7.5-10.0s",
+          "content": "FINAL PORTRAIT: still and facing camera, chin level, medallion centered at the hollow of the collarbone, clean empty plaster behind. Flaw: one flyaway hair catching the window light at the temple.",
+          "text": null,
+          "camera": "BREATH HOLD -> tail freeze"
+        }
+      ],
+      "camera_recirculation": "6 distinct moves across 8 slots. SLOW PUSH-IN and SKIN-GRAZE TRACK each used twice; one true handoff at the E02->E03 seam (SKIN-GRAZE TRACK trails E02 and leads E03).",
+      "palette_lock": ["#3A342C", "#C9A24A", "#CFCDB4"],
+      "urls": {
+        "E01": "https://v3b.fal.media/files/b/0aa4942a/qEC3cwAYdfyXp3a8q29Ln_IE51M8Qq.png",
+        "E02": "https://v3b.fal.media/files/b/0aa4941a/XPAgvcYfay--s86uhN62y_tV172JIw.png",
+        "E03": "https://v3b.fal.media/files/b/0aa4941a/z1Pof1zulqhBHPS1h9-6r_rwpnBmIw.png",
+        "E04": "https://v3b.fal.media/files/b/0aa4942a/IEWyOMYM3rHo5Vr6A6vJT_PuwmYtFo.png"
+      },
+      "qa": "Zoom-checked per §7b before Stage C: zoom_product.png confirms slim pearl chain + single round ruby medallion + one pearl drop in all four (HR-4 clean, no drift to a ruby collar). zoom_faces.png confirms one identity across E01/E03/E04 including the right-cheek mole. No re-rolls needed.",
+      "est_cost_usd": 0.90
+    },
+    {
+      "stage": "C - Omni Flash reference-to-video",
+      "endpoint": "google/gemini-omni-flash/reference-to-video",
+      "request_id": "019fbcdd-0543-7fc1-8c34-cfa055d7312e",
+      "duration": 10,
+      "aspect_ratio": "9:16",
+      "references": [
+        { "role": "shot_1", "tag": "<IMAGE_REF_0>", "source": "stage-b/E01.png" },
+        { "role": "shot_2", "tag": "<IMAGE_REF_1>", "source": "stage-b/E02.png" },
+        { "role": "shot_3", "tag": "<IMAGE_REF_2>", "source": "stage-b/E03.png" },
+        { "role": "shot_4", "tag": "<IMAGE_REF_3>", "source": "stage-b/E04.png" },
+        { "role": "identity_anchor", "tag": "<IMAGE_REF_4>", "source": "character/character-sheet.png" },
+        { "role": "product_anchor", "tag": "<IMAGE_REF_5>", "source": "product/listing.jpg" }
+      ],
+      "transitions": [
+        "EDITORIAL MATCH-ON-FORM (E01->E02), on the round shape of the medallion",
+        "CAUSTIC WIPE (E02->E03), on the moving daylight highlight",
+        "NEGATIVE-SPACE SLIDE (E03->E04), across the empty plaster"
+      ],
+      "audio": "Warm instrumental score written to the cuts: sitar and tanpura over a low sustained drone, unhurried and major-key, a gentle swell landing on each of the three cuts and the final swell resolving under shot 4. Sparse diegetic underneath: fine chain settling, chanderi friction, distant room tone. Bans: no vocals, no voiceover, no tabla or any percussion, no drums, no cinematic riser, no whoosh, no stock bed.",
+      "variant_count": 1,
+      "output": "stage-c/reel.mp4 (10.01s, 720x1280, 24fps, AAC stereo)",
+      "video_url": "https://v3b.fal.media/files/b/0aa49447/OdmFqn7bmrMEqJvl3fbaa_0495d2f1a6804abd9eafa18d412b309b.mp4",
+      "est_cost_usd": 1.30
+    }
+  ],
+  "post": {
+    "hr10_tail_freeze": "Applied in the edit, as §7c requires. Measured mean frame-to-frame delta over the last second of reel.mp4 was 4.9-13.3 - no freeze, exactly the documented Omni Flash behaviour. Held the 8.70s frame over the final 1.3s with the original audio bed intact: stage-c/reel_hr10.mp4. Post-fix tail delta 0.00.",
+    "pending": [
+      "Composite on-screen text in post (HR-2): 'RAKHI' over E01, 'WORN, NOT KEPT' over E03. Not prompted at 720p per §7c.",
+      "Logo, CTA and price overlay in post, per the run override - none baked into any generation.",
+      "Optional upscale pass if this goes anywhere beyond in-feed (720p ceiling, §6)."
+    ]
+  },
+  "cost": {
+    "stage_a_usd": 0.10,
+    "character_sheet_usd": 0.19,
+    "stage_b_usd": 0.90,
+    "text_input_usd": 0.02,
+    "stage_c_usd": 1.30,
+    "total_usd_est": 2.51,
+    "basis": "Run entirely on fal. Video figure is firm ($0.13/s x 10s x 1 variant); image figures are the documented +/-20% estimates (gpt-image-2 is alpha on fal and per-size token counts are unpublished)."
+  },
+  "known_liberties": [
+    "In the rendered shot 2 macro, Omni Flash simplified the chain to a plain gold cable link and dropped the alternating pearls. The medallion, teardrop centre and pearl drop are correct. There is no seed, so this is not retryable as a fix - only re-rollable as a different take."
+  ],
+  "hard_rules_applied": [
+    "HR-1 ONE-LIGHT LOCK: single north-window daylight from camera left on lime plaster, one ground, all 4 panels and the video",
+    "HR-2 MIN-TEXT: on-screen copy limited to 'RAKHI' and 'WORN, NOT KEPT', composited in post at controlled cap-height",
+    "HR-3c CHARACTER LOCK: one identity across all panels and the video; age band, face shape, skin tone, hair and brow/nose/jaw character restated in every panel prompt; dedicated no-product character sheet bound as <IMAGE_REF_4>",
+    "HR-4 CRAFT-TRUTH: product described by construction rather than by motif name, with the ruby-collar and kundan/polki readings explicitly negated; zoom-verified in all four stills",
+    "HR-5 Named camera moves per shot, from the editorial closed set only; no highMD kinetic moves",
+    "HR-6 Match-cut morphs between shots (no cross-fades), each anchored to a physical event",
+    "HR-7 IMPERFECTION QUOTA: >=1 authored flaw per panel (loose chanderi thread, open pores and stray hair, asymmetric drape, temple flyaway)",
+    "HR-8 NO STOCK-AI TELLS: no flare bloom, orange-teal grade, plastic skin, bokeh balls, petal-fall, marigold-and-diya shorthand; expressed as positive direction since Omni Flash has no negative prompt",
+    "HR-9 Strict 3-colour palette lock: #3A342C ink / #C9A24A gold plate / #CFCDB4 plaster-sage ground",
+    "HR-10 Tail freeze on the final 1.3s: not achievable on Omni Flash, done in post and measured (delta 0.00)"
+  ],
+  "status": "delivered"
+}
