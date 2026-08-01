@@ -28,9 +28,15 @@ completely different films from the same object.
 
 Editorial splits again into **product-led** (the piece is the subject, a body appears only
 as a scale cue) and **character-led** (a person is in every panel and carries the film).
-Character-led needs an extra identity-lock generation and swaps HR-3b for HR-3c — see §7
-of the editorial reference. Ask which one if it isn't stated; "shoot" and "model" usually
-mean character-led, "product reel" usually doesn't.
+Character-led needs an identity lock and swaps HR-3b for HR-3c — see §7 of the editorial
+reference. Ask which one if it isn't stated; "shoot" and "model" usually mean
+character-led, "product reel" usually doesn't.
+
+On character-led runs there is a **casting gate before any face is generated**: the user
+may upload their own character reference, have one built from a Pinterest scrape, or let
+the flow cast one cold. Uploads win outright and skip casting entirely. Never generate a
+face before asking — a re-cast invalidates every generation downstream of it. Do not route
+casting to the `persona-factory` skill unless the user names it.
 
 ## The shared architecture
 

@@ -248,6 +248,43 @@ HR-7's imperfection quota does double duty here and is where the "feel real" act
 lands: visible skin texture and pores, a flyaway hair, natural facial asymmetry, an
 unstyled hand. A flawless face is the single loudest AI tell.
 
+### GATE — character source (stop here before generating any face)
+
+Casting is the one decision in this pipeline that is expensive to reverse: once a face is
+locked, the sheet, all four stills and the video inherit it, so a re-cast is a re-run of
+everything downstream. **Never generate a face before asking where it should come from.**
+
+Present these three and wait:
+
+| Option | What happens | Cost effect |
+|---|---|---|
+| **A — User supplies the character** | The user uploads reference photo(s). No casting generation at all. | Sheet may be free, see below |
+| **B — Pinterest reference scrape** | Scrape a reference set for the *look*, curate down to a small board, write the character brief from it, then generate the sheet. | Sheet as normal, ~$0.19 |
+| **C — Generate in-flow** | Write the character brief from the product and register, generate the sheet cold. The default when nobody has a preference. | Sheet as normal, ~$0.19 |
+
+**Uploads always win.** If the user supplies any usable reference, use it — do not cast a
+face alongside it and do not offer an alternative. Two ways to consume an upload:
+
+- *Usable as-is* (clear, front-ish, good light): pass it straight through as the identity
+  anchor. The 3-shot sheet generation is **skipped entirely** — 5 images instead of 6.
+- *Needs normalising* (odd crop, mixed light, only one angle): spend one
+  `gpt-image-2/edit` pass with the upload as input to render the standard 3-shot studio
+  sheet from that face. Same 6-image count, and worth it — a consistent three-angle anchor
+  locks better across four stills than a single candid does.
+
+Whichever branch runs, **`persona-factory` stays out of it.** It is off-limits unless the
+user asks for it by name, and an upload makes it irrelevant regardless.
+
+Two checks to raise once at this gate, briefly, then move on:
+
+- If the upload is a **real person**, confirm there's permission to use that likeness in
+  advertising. This ends up in a paid ad, so it matters, and it's cheaper to ask now than
+  after delivery.
+- On the Pinterest branch, scrape for **archetype and styling** — age band, hair, styling
+  register, mood — not to reproduce one identifiable individual. A synthetic face that
+  reads as a specific real person is a liability in an ad, and it's also the branch where
+  it happens by accident.
+
 ### The character sheet — one generation, three shots, studio ground
 
 Hero and sheet are **a single generation**, not two. One image, three shots, laid out in a
@@ -342,10 +379,32 @@ static object.
 
 ## 8. Run order
 
-1. Stage A → 4 quadrants → **human picks**.
+Three human gates, and none of them are optional — each sits immediately before the step
+that would be expensive to undo.
+
+**Product-led**
+
+1. Stage A → 4 quadrants → **GATE 1: human picks the style.**
 2. Write `style` (4 slots) + `palette_lock` (3 hexes) from the pick. Fix one light, one ground.
-3. Stage B → contact sheet for approval → **then** the 4 standalone stills.
-4. Stage C → 4 role-tagged refs, `duration: 10`, 3 match cuts, diegetic audio brief, 2 variants.
-5. Log endpoint response ids and actual billed cost.
+3. Stage B → contact sheet → **GATE 3: approve the board** → then the 4 standalone stills.
+4. Stage C → 4 refs bound `<IMAGE_REF_0..3>`, `duration: 10`, 3 match cuts, audio brief.
+5. Log response ids and actual billed cost.
+
+**Character-led** — same spine, plus the casting gate and no contact sheet:
+
+1. Stage A → 4 quadrants → **GATE 1: human picks the style.**
+2. Write `style` + `palette_lock`. Fix one light, one ground.
+3. **GATE 2: character source** — upload / Pinterest / in-flow (see §7). Nothing with a
+   face in it gets generated before this is answered.
+4. Character sheet (skipped if the upload is usable as-is) → **GATE 3: approve the face.**
+   Re-roll here freely; it is the cheapest place in the pipeline to change your mind.
+5. Four stills via `gpt-image-2/edit`, each against [quadrant, sheet, product photo] →
+   review the four together.
+6. Stage C → refs bound `<IMAGE_REF_0..5>`, `duration: 10`, 3 match cuts, audio brief.
+7. Log response ids and actual billed cost.
+
+The gates are ordered by cost of reversal, which is why casting comes before the sheet and
+the sheet before the stills: a wrong style costs $0.05 to redo, a wrong face costs the
+whole downstream run, and a wrong video costs $1.30 with no seed to get back to it.
 
 Skeleton: `../assets/editorial-flow.template.json`.
