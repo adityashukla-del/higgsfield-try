@@ -352,6 +352,14 @@
       "recommendation": "URB_liv \u2014 aspirational and modern while still a home rather than a showroom, and the realism survives the upgrade.",
       "defect_found": "AR-11 DRIFT: the chain rendered as a plain pearl strand in all three UGC frames. The real product alternates small oval gold links with the pearls. Cause: the anti-polish register block grew long and the construction language lost weight against it. Fix on rebuild \u2014 move the product description AFTER the register block and re-negate the motif explicitly. This is the \u00a77b failure mode recurring in a new place: a long prompt dilutes an anchor just as a motif name overrides one.",
       "status": "PENDING CONFIRMATION of URB_liv before rebuilding all four beats"
+    },
+    "environment_round_3_vlog": {
+      "note": "Asked for vlog-style UGC. That is a different shot grammar again, not a grade change: front camera at arm's length, selfie distortion, she looks INTO the lens and is caught mid-sentence, handheld and not level.",
+      "tested": "Same urban-modern flat, vlog register. See vlog_test.png \u2014 left URB_liv (candid third-person), middle VLOG_talk, right VLOG_show.",
+      "result": "Clear winner. Both vlog frames read as genuine creator UGC, and they are not alternatives \u2014 they are two beats of the cut already made: VLOG_talk is A02 (box held to lens, the classic unboxing frame), VLOG_show is A03 (dupatta pulled back, pendant close to camera).",
+      "ar11_fix_worked": "Moving the product spec to the END of the prompt and re-negating the motif ('NOT a plain pearl necklace') restored the chain. zoom_VLOG_talk.png confirms alternating oval gold links with pearls, correct concentric ruby medallion with pearl drop, matching earrings. Generalises the \u00a77b rule: an anchor loses to a motif name AND to sheer prompt length \u2014 put the authoritative product description LAST, where recency protects it.",
+      "limitation_talking_head": "Talking-head UGC depends on the creator's voice, which this toolchain cannot supply. Omni Flash will animate her lips but generates its own audio in an unknown voice that will not match. Route 1 (recommended): mute the render, burn her lines in as captions, lay one common music bed across all variants \u2014 feed-native, sound-off by design (AR-2), and keeps the variant axis clean (AR-10). Route 2: record a real voiceover outside the pipeline; better, but the lips still will not sync.",
+      "status": "PENDING CONFIRMATION \u2014 4 stills left (A01 x3 hooks, A04 CTA), ~$0.75"
     }
   }
 }
