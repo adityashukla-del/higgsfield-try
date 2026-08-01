@@ -248,17 +248,55 @@ HR-7's imperfection quota does double duty here and is where the "feel real" act
 lands: visible skin texture and pores, a flyaway hair, natural facial asymmetry, an
 unstyled hand. A flawless face is the single loudest AI tell.
 
-### Extra generation: the character sheet
+### The character sheet — one generation, three shots, studio ground
 
-Before Stage B, generate a **multi-angle identity sheet** — front, 3/4, profile, one
-expression change, consistent light. This is the anchor every later generation is matched
-against, and it becomes a Stage C reference in its own right. Budget 2–3 attempts: casting
-a face you actually like is not usually a one-shot, and it is far cheaper to re-roll here
-than to discover drift after the stills.
+Hero and sheet are **a single generation**, not two. One image, three shots, laid out in a
+plain studio environment:
+
+    HERO          tight portrait, shoulders up — the face anchor
+    FULL FRONT    head to toe, product worn and visible
+    FULL BACK     head to toe from behind — nape, clasp, chain drop, hair fall
+
+Generate it at `landscape_16_9`, `quality: "high"`. Three shots share the frame width, so
+each gets roughly a third — a portrait aspect would starve the hero shot of the pixels
+that make a face anchor work. If the face reads soft in the panel stills later, re-roll the
+sheet at a larger custom `image_size` rather than fighting it downstream.
+
+**Studio ground is deliberate, and it does not violate HR-1.** The sheet is a *reference
+input*, not a panel. Keeping it on neutral seamless with flat even light means the identity
+travels cleanly into panels that impose the shoot's locked light, instead of dragging a
+baked-in environment along and fighting it. HR-1's one-light lock governs E01–E04; the
+sheet sits outside it.
+
+The full-back shot earns its place on anything with a clasp or a chain — it's the only
+view that shows how the piece actually sits at the nape, and it gives Stage C something
+real to work from when the character turns.
+
+Budget 2–3 attempts. Casting a face you actually like is rarely a one-shot, and re-rolling
+here at ~$0.19 is far cheaper than discovering drift after four stills exist.
 
 Build the sheet **in-flow**, here. Do not route this to the `persona-factory` skill — it
 overlaps on paper, but it is not reliable and is off-limits unless the user explicitly
 asks for it by name. Even then, confirm before handing the identity step over.
+
+### Drop the contact sheet on character-led runs
+
+Product-led needs B1 (the 4-up grid) because drawing all four panels in one generation is
+what keeps them consistent. Character-led doesn't, because it has something better:
+`openai/gpt-image-2/edit` accepts **up to 16 input images**, so each of the four stills can
+be generated with the same three anchors attached —
+
+    [ moodboard quadrant , character sheet , real product photo ]
+
+Coherence then comes from shared references rather than from shared pixels, which is
+stronger: the grid gave four consistent panels at a quarter resolution each, while the refs
+give four full-resolution panels locked to the same face, style and product.
+
+Be clear-eyed about what this saves. It removes one generation and tightens the identity
+lock, but `/edit` bills input image tokens ($8/1M), and three refs across four stills eats
+most of the $0.19 the contact sheet cost. **The win is fewer steps and less drift, not
+money.** You also lose the single-image approval artifact — review the four stills together
+instead.
 
 ### The reference budget stops being tight
 
@@ -292,15 +330,15 @@ static object.
 
 ### Cost, character-led single-variant
 
-    Stage A   moodboard, medium                    ≈ $0.05
-    NEW       character sheet, high                ≈ $0.19   (budget 2–3 tries: $0.38–0.57)
-    Stage B   contact sheet, high                  ≈ $0.19
-              4 stills, high                       ≈ $0.75
-              text input                           ≈ $0.02
-    Stage C   1 variant × 10s × $0.13/s            ≈ $1.30
-    ------------------------------------------------------
-    clean run: 7 images + 1 video                  ≈ $2.50
-    realistic, with casting + drift re-rolls       ≈ $3.00–3.30
+    Stage A   moodboard, medium, landscape_4_3       ≈ $0.05
+    Sheet     3-shot studio sheet, high, 16:9        ≈ $0.19   (budget 2–3 tries: $0.38–0.57)
+    Stage B   4 stills via /edit, high, portrait_16_9 ≈ $0.75
+              input image tokens, 3 refs × 4 stills  ≈ $0.13
+              text input                             ≈ $0.02
+    Stage C   1 variant × 10s × $0.13/s              ≈ $1.30
+    --------------------------------------------------------
+    clean run: 6 images + 1 video                    ≈ $2.44
+    realistic, with casting + drift re-rolls         ≈ $2.90–3.20
 
 ## 8. Run order
 
