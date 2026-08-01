@@ -265,12 +265,18 @@ Present these three and wait:
 **Uploads always win.** If the user supplies any usable reference, use it — do not cast a
 face alongside it and do not offer an alternative. Two ways to consume an upload:
 
-- *Usable as-is* (clear, front-ish, good light): pass it straight through as the identity
-  anchor. The 3-shot sheet generation is **skipped entirely** — 5 images instead of 6.
-- *Needs normalising* (odd crop, mixed light, only one angle): spend one
-  `gpt-image-2/edit` pass with the upload as input to render the standard 3-shot studio
-  sheet from that face. Same 6-image count, and worth it — a consistent three-angle anchor
-  locks better across four stills than a single candid does.
+- *Usable as-is* (clear, front-ish, good light, **and wearing nothing that competes with
+  the product**): pass it straight through as the identity anchor. The 3-shot sheet
+  generation is **skipped entirely** — 5 images instead of 6.
+- *Needs normalising* (odd crop, mixed light, only one angle, **or wearing jewellery**):
+  spend one `gpt-image-2/edit` pass with the upload as input to render the standard 3-shot
+  studio sheet from that face, stripped of all jewellery. Same 6-image count, and worth it
+  — a consistent three-angle anchor locks better across four stills than a single candid,
+  and it removes any competing product from the reference.
+
+An upload showing someone wearing *other* jewellery is the commonest reason to normalise
+rather than pass through. Whatever the person happens to be wearing in the photo will
+otherwise turn up in your panels.
 
 Whichever branch runs, **`persona-factory` stays out of it.** It is off-limits unless the
 user asks for it by name, and an upload makes it irrelevant regardless.
@@ -291,8 +297,19 @@ Hero and sheet are **a single generation**, not two. One image, three shots, lai
 plain studio environment:
 
     HERO          tight portrait, shoulders up — the face anchor
-    FULL FRONT    head to toe, product worn and visible
-    FULL BACK     head to toe from behind — nape, clasp, chain drop, hair fall
+    FULL FRONT    head to toe, bare of product
+    FULL BACK     head to toe from behind — nape, shoulder line, hair fall
+
+**The sheet carries NO product. None.** Bare neck, bare ears, bare wrists, no jewellery of
+any kind, plain neutral clothing. This is not a styling preference — it is what stops the
+two anchors fighting. The sheet answers *who she is*; the product anchor answers *what the
+piece is*. The moment the sheet also depicts the product, you have two references making
+competing claims about the same object, and the panels split the difference or follow
+whichever one the prompt wording favours.
+
+That failure is not hypothetical — see §7b. A sheet generated wearing a wrong-looking
+version of the piece is worse than no sheet at all, because it launders the error into
+every downstream generation while looking authoritative.
 
 Generate it at `landscape_16_9`, `quality: "high"`. Three shots share the frame width, so
 each gets roughly a third — a portrait aspect would starve the hero shot of the pixels
@@ -305,9 +322,10 @@ travels cleanly into panels that impose the shoot's locked light, instead of dra
 baked-in environment along and fighting it. HR-1's one-light lock governs E01–E04; the
 sheet sits outside it.
 
-The full-back shot earns its place on anything with a clasp or a chain — it's the only
-view that shows how the piece actually sits at the nape, and it gives Stage C something
-real to work from when the character turns.
+The full-back shot earns its place because it gives Stage C real information for any beat
+where she turns — nape, shoulder line, how the hair sits and falls. On a necklace run it
+also fixes where a chain *would* land without depicting one; the panels put the product
+there, the sheet just establishes the anatomy it has to sit on.
 
 Budget 2–3 attempts. Casting a face you actually like is rarely a one-shot, and re-rolling
 here at ~$0.19 is far cheaper than discovering drift after four stills exist.
@@ -392,6 +410,13 @@ The general rule: a reference image loses to a motif name the model already know
 the object *is made of and shaped like*, and explicitly negate the motif it will otherwise
 reach for. This is HR-4 CRAFT-TRUTH's real failure mode, and it fails silently — every
 frame looks like competent jewellery photography, just of the wrong necklace.
+
+**One anchor per question.** The same run made the error worse by putting the product on
+the character sheet as well, so two references disagreed about the piece and the panels
+picked whichever the prompt wording favoured. Keep it one-to-one: the sheet owns identity
+and shows no product at all, the product anchor owns the product. When a reference has to
+carry both — an approved panel promoted per the rule below — say explicitly which parts of
+it are authoritative.
 
 **Promote the first correct panel to a reference.** Extreme macro renders the product
 correctly most often, because at that scale the reference photo dominates. Once one panel
