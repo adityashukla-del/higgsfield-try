@@ -1,12 +1,16 @@
 {
   "workflow": "editorial-flow",
   "variant": "character-led",
-  "project": "The Beaded Story — Nobody's Third Wheel trinity pendant necklace",
+  "project": "The Beaded Story \u2014 Nobody's Third Wheel trinity pendant necklace",
   "product_url": "https://thebeadedstory.com/Nobodys-Third-Wheel---18K-Gold-Plated-Trinity-Ring/catalogue/n_yJRg0B/dmLx1r8C",
   "style": "deep oxblood/antique-brass heritage editorial, slow-cinema restraint, brass-lamp flame warmth pooling across skin and gold, thin didone serif with Devanagari counterpart",
   "light_lock": "single brass diya flame, camera-left, warm low practical",
   "ground_lock": "dark warm interior wall, aged plaster, brass diya lamp",
-  "palette_lock": ["#221410", "#C9A054", "#7B3524"],
+  "palette_lock": [
+    "#221410",
+    "#C9A054",
+    "#7B3524"
+  ],
   "duration": 10,
   "aspect_ratio": "9:16",
   "resolution": "720p",
@@ -18,19 +22,43 @@
     "gate_3_sheet": "approved as face anchor; product carried by the listing anchor"
   },
   "panels": [
-    {"id": "E01", "time": "0.0–2.5s", "content": "Character establish: seated beside a lit brass diya against a dark warm wall, oxblood and antique-gold saree, gaze off-camera. Flaw: loose thread on the pallu", "text": "TRINITY", "camera": "SLOW PUSH-IN → RACK-FOCUS REVEAL"},
-    {"id": "E02", "time": "2.5–5.0s", "content": "Extreme macro at the collarbone: three pavé bands, flame warmth crawling across the cubic zirconia. Flaw: stray hair across the chain", "text": null, "camera": "CREEPING MACRO DRIFT → SKIN-GRAZE TRACK"},
-    {"id": "E03", "time": "5.0–7.5s", "content": "Gesture: hand rising to the pendant, head turning toward the lamp, unposed. Flaw: asymmetric pallu drape", "text": "NOBODY'S THIRD WHEEL", "camera": "SKIN-GRAZE TRACK → SLOW PUSH-IN"},
-    {"id": "E04", "time": "7.5–10.0s", "content": "Final centered portrait: still, facing camera, pendant centered, lamp out of focus behind. Flaw: flyaway hair catching lamp light", "text": null, "camera": "RACK-FOCUS REVEAL → BREATH HOLD, tail freeze"}
+    {
+      "id": "E01",
+      "time": "0.0\u20132.5s",
+      "content": "Character establish: seated beside a lit brass diya against a dark warm wall, oxblood and antique-gold saree, gaze off-camera. Flaw: loose thread on the pallu",
+      "text": "TRINITY",
+      "camera": "SLOW PUSH-IN \u2192 RACK-FOCUS REVEAL"
+    },
+    {
+      "id": "E02",
+      "time": "2.5\u20135.0s",
+      "content": "Extreme macro at the collarbone: three pav\u00e9 bands, flame warmth crawling across the cubic zirconia. Flaw: stray hair across the chain",
+      "text": null,
+      "camera": "CREEPING MACRO DRIFT \u2192 SKIN-GRAZE TRACK"
+    },
+    {
+      "id": "E03",
+      "time": "5.0\u20137.5s",
+      "content": "Gesture: hand rising to the pendant, head turning toward the lamp, unposed. Flaw: asymmetric pallu drape",
+      "text": "NOBODY'S THIRD WHEEL",
+      "camera": "SKIN-GRAZE TRACK \u2192 SLOW PUSH-IN"
+    },
+    {
+      "id": "E04",
+      "time": "7.5\u201310.0s",
+      "content": "Final centered portrait: still, facing camera, pendant centered, lamp out of focus behind. Flaw: flyaway hair catching lamp light",
+      "text": null,
+      "camera": "RACK-FOCUS REVEAL \u2192 BREATH HOLD, tail freeze"
+    }
   ],
   "transitions": [
-    "EDITORIAL MATCH-ON-FORM (E01→E02)",
-    "CAUSTIC WIPE (E02→E03)",
-    "NEGATIVE-SPACE SLIDE (E03→E04)"
+    "EDITORIAL MATCH-ON-FORM (E01\u2192E02)",
+    "CAUSTIC WIPE (E02\u2192E03)",
+    "NEGATIVE-SPACE SLIDE (E03\u2192E04)"
   ],
   "audio": "Sparse diegetic only: metal-on-metal chain settle, silk friction, distant room tone, one low tanpura swell under E04. No percussion, no voiceover, no stock cinematic riser.",
   "variant_count": 1,
-  "text_treatment": "composited in edit, not burnt in — 720p Omni Flash renders type poorly and there is no seed to retry toward",
+  "text_treatment": "composited in edit, not burnt in \u2014 720p Omni Flash renders type poorly and there is no seed to retry toward",
   "hard_rules_applied": [
     "HR-1 ONE-LIGHT LOCK: single brass diya source and one ground across all panels",
     "HR-2 MIN-TEXT: text composited in post at headline cap-height",
@@ -41,8 +69,30 @@
     "HR-7 IMPERFECTION QUOTA: one authored flaw per panel",
     "HR-8 NO STOCK-AI TELLS",
     "HR-9 Strict 3-color palette lock",
-    "HR-10 Tail freeze on final 1.3s"
+    "HR-10 Tail freeze on final 1.3s \u2014 applied in post; Omni Flash ignored the prompt instruction"
   ],
-  "spend_usd": {"moodboard": 0.05, "character_sheet": 0.22, "stills_v1": 0.88, "stills_reroll": 0.66, "video": null, "total_so_far": 1.81},
-  "status": "Stage B approved pending, Stage C not yet rendered"
+  "spend_usd": {
+    "moodboard": 0.05,
+    "character_sheet": 0.22,
+    "stills_v1": 0.88,
+    "stills_reroll": 0.66,
+    "video": 1.3,
+    "total": 3.11
+  },
+  "status": "complete",
+  "stage_c": {
+    "endpoint": "google/gemini-omni-flash/reference-to-video",
+    "request_id": "019fbc58-bb99-7ad2-a721-b6855f6408a9",
+    "refs_bound": [
+      "E01_v2 <IMAGE_REF_0>",
+      "E02 <IMAGE_REF_1>",
+      "E03_v2 <IMAGE_REF_2>",
+      "E04_v2 <IMAGE_REF_3>",
+      "character-sheet <IMAGE_REF_4>",
+      "product-anchor <IMAGE_REF_5>"
+    ],
+    "output": "stage-c/reel.mp4",
+    "measured": "10.01s, 720x1280, 24fps, AAC stereo",
+    "post": "stage-c/reel_hr10.mp4 \u2014 final 1.3s held on the 8.7s frame to satisfy HR-10, original audio retained"
+  }
 }

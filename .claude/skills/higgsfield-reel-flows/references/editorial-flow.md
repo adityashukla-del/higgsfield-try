@@ -167,7 +167,7 @@ recovered — treat them as editorial-flow's own.
 | HR-7 | **IMPERFECTION QUOTA** — every panel carries ≥1 authored flaw: dust on the ground, a loose thread, an unpolished facet, slight asymmetry in drape. This is what makes it *feel* real | every `content` |
 | HR-8 | **NO STOCK-AI TELLS** — ban: lens flare bloom, orange-teal grade, glossy plastic skin, over-symmetric bokeh balls, gratuitous petal/particle fall, marigold-and-diya shorthand | negative direction, all stages |
 | HR-9 | Strict 3-colour palette lock | `palette_lock` |
-| HR-10 | Tail freeze on final 1.3s | E04 `camera` |
+| HR-10 | Tail freeze on final 1.3s — **not achievable by prompt on Omni Flash; do it in post** (see §7b) | E04, then the edit |
 
 HR-1, HR-4, HR-7 and HR-8 are the four doing the "feel real, don't look real" work.
 HR-7 and HR-8 are a matched pair — add authored imperfection, subtract machine gloss.
@@ -403,6 +403,32 @@ transfers better than the flat listing photo alone.
 Corollary for review: **zoom into the product before approving a panel.** At full-frame
 scale a wrong pendant reads as fine. The error is only visible at 4–5× crop, and it is much
 cheaper to catch at $0.19 a still than after the video is rendered.
+
+## 7c. What Omni Flash will not do, no matter how you ask
+
+Verified by measuring the output, not by trusting the prompt. Plan these as **post steps**
+rather than spending re-renders trying to prompt them into existence — and remember there
+is no seed, so a re-render is a different take, not a retry.
+
+- **Tail freeze (HR-10).** Asking for "the last 1.3 seconds freeze completely" produced
+  continuous motion right to the final frame — measured mean frame-to-frame delta stayed
+  ~4–6 across the last 1.5s, i.e. no freeze at all. Do it in the edit: hold a chosen frame
+  over the tail and keep the original audio bed. One ffmpeg concat, free, and you get to
+  pick *which* frame holds, which the model would never have given you.
+- **On-screen text (HR-2).** Don't ask for it at 720p. Composite in the edit where you
+  control cap-height.
+- **Exact shot timings.** The four shots arrive in the right order with the right content,
+  but the cut points drift from the 2.5s grid. If timing matters, cut the clip yourself.
+
+What it *does* honour reliably: shot order and composition from per-shot references,
+identity across shots when a character sheet is bound, product form when an anchor is
+bound and described by construction, one consistent light, and the audio brief including
+the bans.
+
+**Check the tail before delivering.** Frame-delta over the last second is a two-line
+script and catches this in seconds:
+
+    ffmpeg -ss <t> -i reel.mp4 -frames:v 1 out.png   # sample a few, diff them
 
 ## 8. Run order
 
