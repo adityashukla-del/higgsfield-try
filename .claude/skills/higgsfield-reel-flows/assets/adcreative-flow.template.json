@@ -1,0 +1,230 @@
+{
+  "_readme": "adcreative-flow skeleton — performance ad creative, derived from highmd-flow.template.json by changing the GRAMMAR and keeping the ARCHITECTURE. Replace <ANGLE_BRACKET> slots. Read ../references/adcreative-flow.md before writing prompt text. The camera vocabulary is open here (unlike highMD and editorial) but the beat structure is CLOSED — seven functions in this order, no substitutions.",
+  "_derived_from": "highMD-flow. Kept: 3-stage gate, moodboard-pick style transfer, palette_lock, named camera moves, match cuts, hard-rule audit trail, per-stage job_id and cost tracking. Replaced: uniform panel grid, aesthetic-only text, whole-reel variants, HR-3 REALISM BAN. Added: offer, hook, CTA, sound-off read, safe zones, testable variant axis, creative naming, performance loop.",
+
+  "workflow": "adcreative-flow",
+  "project": "<PRODUCT> <CAMPAIGN> ad creative",
+  "objective": "<conversions | traffic | awareness>",
+  "funnel_stage": "<cold | warm | retargeting>",
+  "platform": ["meta_reels", "meta_feed", "stories"],
+
+  "style": "<palette/design-school>, <energy register>, <signature behaviour>, <typography school>",
+  "duration": 20,
+  "aspect_ratio": "9:16",
+  "deliverable_ratios": ["9:16", "4:5", "1:1"],
+  "resolution": "1080p",
+  "image_model": "<gpt_image_2>",
+  "video_model": "<seedance_2_0 | google/gemini-omni-flash/reference-to-video>",
+
+  "offer": {
+    "product": "<exact product name>",
+    "construction": "<what the object is MADE OF and SHAPED LIKE — never a motif name; see editorial §7b>",
+    "price": "<live PDP price>",
+    "mrp": "<live PDP MRP>",
+    "hook_promise": "<the ONE thing this creative claims — not a feature list>",
+    "cta": "<SHOP NOW | GET YOURS>",
+    "landing": "<PDP URL>"
+  },
+
+  "audience": {
+    "who": "<who is being sold to — the BUYER, who may not be the wearer>",
+    "trigger": "<the occasion or pain that makes them buy today>",
+    "objection": "<the single biggest reason they scroll past>"
+  },
+
+  "variant_axis": {
+    "_why": "highMD renders 2 variants of the same board — untestable, because two things differ at once and neither win is attributable. Ad creative renders ONE body and N hooks, so the tested variable is isolated.",
+    "variable": "<hook>",
+    "held_constant": ["body beats A02-A06", "CTA card A07", "palette_lock", "audio bed"],
+    "variants": [
+      { "id": "v1", "hook": "<hook line / opening visual A>" },
+      { "id": "v2", "hook": "<hook line / opening visual B>" },
+      { "id": "v3", "hook": "<hook line / opening visual C>" }
+    ]
+  },
+
+  "stages": [
+    {
+      "stage": "A — Foundation moodboard",
+      "tool": "higgsfield_generate_image",
+      "model": "gpt_image_2",
+      "prompt": "<register> photography, 2026 <category> advertising vibe. 4 DIFFERENT treatments in a 2x2 grid. AD CREATIVE mode: thumb-stopping first frame, high contrast, clear subject separation, room at top and bottom for overlay text. Subject: <EXACT PRODUCT>, <CATEGORY>, <ASPIRATIONAL CATEGORY>.",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "quality": "medium",
+      "job_id": null,
+      "picked_frame": "<QUADRANT> (<prose description — Stage B reads the prose, not the position>)",
+      "cost": null
+    },
+    {
+      "stage": "B — 7-beat storyboard + per-beat stills",
+      "tool": "higgsfield_generate_image (+ /edit against anchors)",
+      "model": "gpt_image_2",
+      "foundation_source": "moodboard-pick",
+      "foundation_position": "<QUADRANT>",
+      "anchors": [
+        "moodboard quadrant — style and light",
+        "character sheet — identity ONLY, carries no product (AR-12)",
+        "real product photograph — product ONLY (AR-11)"
+      ],
+      "_beat_note": "Beats are NON-UNIFORM. highMD's duration/panel_count grid is wrong for ads: the hook must land inside 1.5s and the CTA needs a full 2.5s to be read. Do not equalise these.",
+      "panels": [
+        {
+          "id": "A01",
+          "time": "0.0–1.5s",
+          "function": "HOOK",
+          "content": "<the scroll-stopper — motion, face, or pattern-interrupt in the FIRST frame, not built up to>",
+          "text": "<HOOK LINE, ≤5 words>",
+          "text_role": "hook",
+          "camera": "<MOVE A → MOVE B>",
+          "sound_off_read": "<what this beat communicates with audio muted>"
+        },
+        {
+          "id": "A02",
+          "time": "1.5–4.0s",
+          "function": "CONTEXT / TENSION",
+          "content": "<the occasion, the need, or the objection surfaced>",
+          "text": "<≤6 words>",
+          "text_role": "setup",
+          "camera": "<MOVE A → MOVE B>",
+          "sound_off_read": "<...>"
+        },
+        {
+          "id": "A03",
+          "time": "4.0–7.0s",
+          "function": "PRODUCT REVEAL",
+          "content": "<first clear, unambiguous look at the product>",
+          "text": null,
+          "text_role": null,
+          "camera": "<MOVE A → MOVE B>",
+          "sound_off_read": "<...>"
+        },
+        {
+          "id": "A04",
+          "time": "7.0–10.5s",
+          "function": "PROOF / DETAIL",
+          "content": "<macro on the detail that answers the objection — finish, weight, closure, texture>",
+          "text": "<≤6 words>",
+          "text_role": "proof",
+          "camera": "<MOVE A → MOVE B>",
+          "sound_off_read": "<...>"
+        },
+        {
+          "id": "A05",
+          "time": "10.5–14.0s",
+          "function": "IN-USE / TRANSFORMATION",
+          "content": "<the product doing its job on a real person, in the real occasion>",
+          "text": null,
+          "text_role": null,
+          "camera": "<MOVE A → MOVE B>",
+          "sound_off_read": "<...>"
+        },
+        {
+          "id": "A06",
+          "time": "14.0–17.5s",
+          "function": "PAYOFF / EMOTION",
+          "content": "<the emotional resolve — the reaction that makes the buyer want it>",
+          "text": "<≤6 words>",
+          "text_role": "payoff",
+          "camera": "<MOVE A → MOVE B>",
+          "sound_off_read": "<...>"
+        },
+        {
+          "id": "A07",
+          "time": "17.5–20.0s",
+          "function": "CTA / END CARD",
+          "content": "<product held clean and centred, logo lockup, offer legible, room for the button>",
+          "text": "<CTA + OFFER>",
+          "text_role": "cta",
+          "camera": "<settle → tail freeze>",
+          "sound_off_read": "<the whole offer, readable with no audio>"
+        }
+      ],
+      "palette_lock": ["<#INK>", "<#ACCENT>", "<#GROUND>"],
+      "safe_zones": {
+        "top_pct": 14,
+        "bottom_pct": 20,
+        "_why": "Platform chrome — profile row, caption, CTA button. Nothing load-bearing inside these bands, in any beat."
+      },
+      "job_ids": [],
+      "cost": null
+    },
+    {
+      "stage": "C — video variants",
+      "tool": "<enhancer + generate_video>",
+      "model": "<video_model>",
+      "duration": 20,
+      "aspect_ratio": "9:16",
+      "_variant_note": "One render per entry in variant_axis.variants. Body beats identical across all of them.",
+      "transitions": [
+        "<TYPE> (A01→A02)",
+        "<TYPE> (A02→A03)",
+        "<TYPE> (A03→A04)",
+        "<TYPE> (A04→A05)",
+        "<TYPE> (A05→A06)",
+        "<TYPE> (A06→A07)"
+      ],
+      "camera_spec": "<global cinema standard: frame rate, shutter, lens discipline, mount, max travel per shot>",
+      "audio": "<positive list first, then explicit bans. State whether the creative must work sound-off — it must.>",
+      "variant_count": 3,
+      "job_ids": [],
+      "cost": null
+    }
+  ],
+
+  "post": {
+    "_why": "Text, logo, CTA and price are NEVER baked into generation — they change per market, per offer and per test, and generators render type badly at delivery resolution.",
+    "overlays": "<beat → copy map, at controlled cap-height inside the safe zones>",
+    "logo_lockup": "<placement>",
+    "end_card": "<offer + CTA + landing>",
+    "tail_freeze": "<hold frame over the final 1.3s if the model will not freeze — measure, do not assume>",
+    "ratio_crops": "<9:16 master → 4:5 and 1:1, reframed not letterboxed>"
+  },
+
+  "format_mix": {
+    "_why": "One creative is not a campaign. Mix formats so a single fatigued asset does not take the whole ad set down.",
+    "hero_reel": "<this asset>",
+    "ugc_cut": "<10–15s single-action, found-footage register>",
+    "statics": "<n premium stills from the B beats>",
+    "dpa_ready": "<catalogue-safe crops>"
+  },
+
+  "creative_naming": "<brand>_<product>_<format>_<beat-angle>_<hookID>_<ratio>_<yymmdd>",
+
+  "compliance": {
+    "claims_substantiated": "<every on-screen claim, and its source>",
+    "price_matches_pdp": null,
+    "likeness_rights": "<confirmed for any real person depicted>",
+    "ai_disclosure": "<per platform policy>"
+  },
+
+  "performance": {
+    "_why": "highMD's JSON ends at render. An ad creative is not finished until it has a result attached — otherwise the next run repeats this one's mistakes.",
+    "launched": null,
+    "spend": null,
+    "hook_rate": null,
+    "ctr": null,
+    "roas": null,
+    "winning_variant": null,
+    "learning": "<what the winning hook proves about the audience — feeds the next variant_axis>"
+  },
+
+  "cost": { "images_usd": null, "video_usd": null, "total_usd": null },
+
+  "hard_rules_applied": [
+    "AR-1 HOOK-IN-1.5: the scroll-stopper lands inside the first 1.5s, in frame one, not built up to",
+    "AR-2 SOUND-OFF LEGIBLE: every beat readable with audio muted; text and image carry the meaning, audio only enhances",
+    "AR-3 SAFE ZONES: nothing load-bearing in the top 14% or bottom 20%, in any beat or ratio",
+    "AR-4 ONE CLAIM: one message per creative — a feature list converts nothing",
+    "AR-5 Named camera moves per shot, plus a lens/mount/travel spec per shot",
+    "AR-6 Match cuts between beats, no cross-fades",
+    "AR-7 CTA PRESENT: explicit end card with the action and the offer",
+    "AR-8 CLAIM TRUTH: every on-screen claim substantiable; price and offer match the live PDP",
+    "AR-9 Strict 3-colour palette lock",
+    "AR-10 TESTABLE AXIS: variants differ on exactly ONE named variable, so the win is attributable",
+    "AR-11 PRODUCT-CORRECT: product described by construction and bound to a real listing photo; motif names explicitly negated",
+    "AR-12 IDENTITY LOCK: where a person recurs, one locked identity, anchored to a product-free character sheet",
+    "AR-13 REALISM PERMITTED: highMD's HR-3 REALISM BAN is INVERTED here — photoreal people are usually required, and a face in the first frame is one of the strongest hooks available"
+  ],
+  "status": "planned"
+}
