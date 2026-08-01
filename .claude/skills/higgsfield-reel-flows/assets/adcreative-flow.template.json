@@ -10,6 +10,7 @@
 
   "style": "<palette/design-school>, <energy register>, <signature behaviour>, <typography school>",
   "duration": 20,
+  "_duration_note": "20 runs the 7-beat structure below. If the video model caps at 10s (Omni Flash does), switch to the 4-beat cut in adcreative-flow.md §1 — hook 0-1.5, reveal 1.5-4.5, proof-in-use 4.5-7.5, cta 7.5-10 — rather than compressing seven beats into ten seconds.",
   "aspect_ratio": "9:16",
   "deliverable_ratios": ["9:16", "4:5", "1:1"],
   "resolution": "1080p",

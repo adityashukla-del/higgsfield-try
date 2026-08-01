@@ -18,15 +18,19 @@ film someone is trying to scroll past.
 | `workflow` | `adcreative-flow` | |
 | `objective` | `conversions` / `traffic` / `awareness` | changes what A07 asks for |
 | `funnel_stage` | `cold` / `warm` / `retargeting` | cold needs more A02, retargeting needs almost none |
-| `duration` | **20** | 7 beats. 10s cannot carry hook + proof + CTA |
-| `panels` | **7, non-uniform** | see §1 |
+| `duration` | **20**, or **10** | 20s runs 7 beats; 10s runs the 4-beat cut in §1 |
+| `panels` | **7 or 4, non-uniform** | see §1 — never uniform at either length |
 | `aspect_ratio` | **9:16** master | crop to 4:5 and 1:1, never letterbox |
 | `resolution` | 1080p where the model allows | 720p is survivable in-feed, marginal for macro proof |
 
-**Duration is the first thing to check against your video model.** Omni Flash caps at 10s,
-which cannot hold this structure — you either move to a model that does 20s, or you render
-the beats in two passes and cut them together in post. Do not silently compress seven beats
-into ten seconds; you will lose the CTA, which is the only beat that asks for the sale.
+**Duration is the first thing to check against your video model,** because it picks the beat
+structure. Omni Flash caps at 10s, so a run on it takes the 4-beat cut. A 20s-capable model
+takes the 7-beat one. A third option, when 20s is wanted but unavailable, is to render two
+passes and cut them together in post — viable, but it costs two renders and a seam you have
+to hide, so take the 4-beat cut unless the arc is genuinely required.
+
+What you must not do is silently compress seven beats into ten seconds. You will lose the
+CTA, which is the only beat that asks for the sale.
 
 ## 1. The seven beats — closed set, fixed order, non-uniform
 
@@ -50,6 +54,40 @@ because ad text is functional rather than rhythmic. A03 and A05 stay silent so t
 and the person get a clean frame each.
 
 `palette_lock` is still exactly 3 hexes, same reason as the siblings.
+
+### The 10-second cut — four beats, each doing two jobs
+
+Sometimes 20s isn't available: the video model caps at 10 (Omni Flash does), the placement
+is a pre-roll or a Stories slot, or the brief simply says ten. **Do not compress seven beats
+into ten seconds.** 10/7 is 1.43s a beat, which is below the read time of the CTA and below
+the dwell time the proof beat needs to actually prove anything. You get seven beats that
+each fail.
+
+Cut to four instead, and let each survivor carry two functions:
+
+| id | time | function | carries | text? |
+|---|---|---|---|---|
+| A01 | 0.0–1.5s | **HOOK** | hook | ✅ hook line |
+| A02 | 1.5–4.5s | **REVEAL** | context + product reveal | ❌ |
+| A03 | 4.5–7.5s | **PROOF-IN-USE** | proof + in-use + payoff | ✅ proof |
+| A04 | 7.5–10.0s | **CTA** | payoff resolve + offer | ✅ cta |
+
+The two fixed points survive untouched: the hook still gets 1.5s and the **CTA still gets
+2.5s**, because those durations are set by human read speed, not by the beat count. All the
+compression is absorbed by the middle two, which go to 3s each.
+
+**Be clear-eyed about what you lose.** The seven-beat cut has an arc — tension, then
+resolve. The four-beat cut does not; it is a direct-response asset that shows, proves and
+asks. Emotional narrative is the first casualty of a 10-second runtime and no amount of
+craft recovers it. If the campaign needs the story, the 10s cut is the wrong deliverable and
+the answer is a longer runtime or a different model, not a tighter edit.
+
+Two things stay non-negotiable at any runtime: AR-1 (hook in frame one) and AR-7 (an
+explicit CTA). A 10s creative that drops either is a brand film that happens to be short.
+
+At four beats the recirculation target drops to ~5–6 distinct moves across 8 slots with at
+least one true handoff — the same discipline editorial-flow §2 uses, since it is the same
+panel count.
 
 ## 2. Camera vocabulary — inherited, not invented
 
@@ -195,8 +233,9 @@ AR-1, AR-2 and AR-10 are the three doing the work that separates this from a bra
 
 ## 11. Known caveats
 
-- **Duration vs model.** The 7-beat structure needs 20s. Verify your video model reaches it
-  before planning beats, and see §0 for the two-pass fallback.
+- **Duration vs model.** Verify the model's ceiling before planning beats — it decides
+  whether you are writing seven beats or four, and rewriting a beat map after the stills
+  exist wastes the stills.
 - **The hook is the weakest thing to generate and the most important thing to get right.**
   Budget re-rolls here, not on the body beats. A perfect A03 with a dead A01 is a dead
   creative.
