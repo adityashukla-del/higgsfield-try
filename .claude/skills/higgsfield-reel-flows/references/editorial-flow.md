@@ -55,6 +55,29 @@ fastest way to lose the "one shoot" read.
 
 ---
 
+## 0b. Product intake — get a real photo before anything else
+
+AR-11's ancestor: **the product anchor is not optional and it has to be a real photograph.**
+Everything in §7b depends on having one.
+
+Scraping a PDP: fetch with a **browser user-agent** — a plain fetch gets you a shell,
+because the gallery is JS-rendered. The image URLs are usually still in the server-rendered
+JSON payload even when the gallery isn't, so grep the HTML for the CDN path rather than
+trying to drive the gallery. On Nushop-hosted storefronts that path is
+`<cdn>/NushopCatalogue/tr:<transforms>/<id>/cat_img/<file>`; the `tr:` segment is an image
+transform, so swap whatever width you find for `w-1600` to pull the largest version.
+
+Two things to check on arrival:
+
+- **How many photos actually exist.** Often the answer is one. Say so in the run JSON rather
+  than implying a multi-angle reference set — it changes how much the anchor can be trusted
+  at oblique angles, and it is the reason a macro beat may drift.
+- **The price.** It decides the register (§6) before you write a word of prompt.
+
+Then write the `construction` string from the photo — by shape and material, never by motif
+name — and reuse that exact string in every downstream prompt. It is the single most copied
+field in the run.
+
 ## 1. Stage A — Foundation moodboard  (`gpt_image_2`, 3:2, 2k)
 
 Unchanged in function: **generate 4 candidate styles, human picks a quadrant.** `style`
@@ -80,6 +103,15 @@ Two outputs now, and this is the architectural change from highMD:
   inline role tags and *requires at least one* — it cannot read a 4-up grid as four shots.
   Skipping B2 is the main way this flow fails.
 
+**Generate the four B2 stills in parallel.** They share anchors and a preamble but are
+otherwise independent, so a four-worker thread pool turns four sequential queue waits into
+one. `assets/../runs/*/stage-b/gen_stills.py` is the working shape. There is no quality
+cost — the coherence comes from the shared anchors, not from generation order.
+
+**Quality tiers.** Stage A `medium`, B1 `medium`, B2 `high`. The moodboard and the contact
+sheet are both disposable judgement artifacts — you are reading style direction and
+composition, not detail. Only B2 is inherited by the video, so only B2 needs the pixels.
+
 `duration / 4` = 2.5s panels, contiguous: `0.0–2.5`, `2.5–5.0`, `5.0–7.5`, `7.5–10.0`.
 
 Panel keys are unchanged from highMD (`id`, `time`, `content`, `text`, `camera`).
@@ -104,6 +136,29 @@ imperative bark, never a feature claim, never a price.
     SLOW PUSH-IN              CREEPING MACRO DRIFT       RACK-FOCUS REVEAL
     LATERAL DOLLY GLIDE       TILT-DOWN SETTLE           PARALLAX ORBIT (quarter-speed)
     BREATH HOLD               SKIN-GRAZE TRACK           tail freeze
+
+### Naming the move is half the job
+
+A move name gets you the *shape* of the camera. It does not get you craft, and on its own
+these models default to a drifting handheld wobble that reads as stock. Each panel's move
+needs two things attached to it:
+
+- **A lens / mount / travel spec.** `SLOW PUSH-IN` becomes "35mm at eye level, dolly creeps
+  ~10cm across the full 2.5s, eased in and eased out". Name the glass, the mount and the
+  distance. State a **global standard** once in the Stage C prompt — 24fps at a 180-degree
+  shutter so movement carries natural motion blur, prime lenses, fluid-head dolly or slider
+  only, eased at both ends, no handheld shake, no snap, no drone move, no zoom, and **no
+  camera travels more than a hand's width in a shot** — then vary lens and distance per
+  panel. Omni Flash honours this direction reliably; it is one of the cheapest quality wins
+  available.
+- **A performer beat, written separately from the camera.** What the subject physically
+  does, at what speed, and where they look. "She lifts her eyes from the box to him, hand
+  rising unhurriedly into frame, a smile opening from closed, one slow blink. She does not
+  lunge." Unspecified performance is where these models invent fidgeting, mouth movement
+  that reads as talking, and sped-up gestures.
+
+Keep the two separate in the prompt. Collapsing them into one sentence reliably produces a
+camera that performs and a performer who drifts.
 
 Recirculation discipline is inherited: every panel is `X → Y`, and moves are reused across
 the reel rather than spent once. At four panels there are 8 slots, so target ~5–6 distinct
@@ -143,10 +198,27 @@ file, because you cannot regenerate it.
 
   Reserve `TEXTURE MORPH` and `FABRIC OCCLUSION` as substitutes if a seam fights.
 - **Audio:** no separate pass — Omni Flash generates it. Brief it the highMD way, positive
-  list then explicit bans: `Sparse diegetic only: metal-on-metal chain settle, silk
+  list then explicit bans. Two registers, and the choice matters more than it looks:
+
+  *Sparse diegetic* — the default. `Sparse diegetic only: metal-on-metal chain settle, silk
   friction, distant room tone, one low tanpura swell under E04. No percussion, no
-  voiceover, no stock cinematic riser.`
-- **Variants:** 2.
+  voiceover, no stock cinematic riser.` Correct for a pure product film.
+
+  *Scored* — when the reel carries a narrative or has to feel warm rather than austere.
+  Name the instruments, the key, and **tie the swells to the cuts**: `Warm instrumental
+  score written to the cuts: sitar and tanpura over a low sustained drone, unhurried and
+  major-key, opening sparse and gaining warmth, a gentle swell landing exactly on each of
+  the three cuts and a final swell resolving under the last shot. Underneath it, sparse and
+  quiet: <diegetic list>. No vocals, no voiceover, no dialogue, no tabla or any percussion,
+  no cinematic riser, no whoosh, no stock music bed.` Omni Flash honours "written to the
+  cuts" — it does place the swells on the seams.
+
+  Keep the bans explicit in both. Percussion and stock risers are what it reaches for
+  unprompted, and there is no negative prompt to take them back out.
+- **Variants:** 2 by default. **1 is a legitimate run** when the board is already approved
+  and you are rendering a known-good storyboard rather than exploring — it halves the
+  dominant cost line. Note that with no seed, a second variant is a different take rather
+  than a safety net, so the case for two is *choice*, not insurance.
 
 ---
 
@@ -159,7 +231,7 @@ recovered — treat them as editorial-flow's own.
 | id | rule | enforced where |
 |---|---|---|
 | HR-1 | **ONE-LIGHT LOCK** — a single named light source and one ground for all 4 panels | `style`, every `content` |
-| HR-2 | MIN-TEXT — on-screen text ≥ headline cap-height | panel `text` |
+| HR-2 | MIN-TEXT — on-screen text ≥ headline cap-height. **Text, logo, CTA and price are never baked into a generation** — they change per market and per test while the render does not, and generators render type badly at 720p. Carry them as panel `text` values and composite in post (§7c) | panel `text`, then the edit |
 | HR-3b | **CROP-FORWARD HUMAN** (replaces highMD's HR-3 realism ban, which an on-body shoot cannot satisfy) — photoreal skin permitted; **no sustained full-frontal face**. 3/4 turn, crop at the brow, or gaze down/away. Hands and neck are the heroes. *Superseded by HR-3c on character-led runs — see §7.* | E03 |
 | HR-4 | **CRAFT-TRUTH** — settings, stone cuts and clasps must be physically buildable; no floating stones, no impossible symmetry, no invented technique | E02, E04 |
 | HR-5 | Named camera moves per shot, from the §2 closed set | panel `camera` |
@@ -226,12 +298,42 @@ output is only as art-directed as B2.
   (lime plaster and concrete, linen and cotton, flat daylight, honest CZ sparkle rather
   than uncut-stone depth) and keep every hard rule as-is.
 
+  *Worked instance* — a ₹549 gold-plated brass set with synthetic ruby-red stones and faux
+  pearls. Substituted grounds: lime plaster, chanderi and raw cotton, unglazed terracotta.
+  Wardrobe: modern Indian, explicitly "not bridal costume". Stones described as
+  "bright-cut", never "uncut". The prompt also has to *negate* the default: state "honest
+  costume jewellery, NOT heirloom goldwork, NOT kundan, NOT uncut polki" outright, because
+  the words "traditional" and "gold" in a product title pull hard toward the bridal
+  register on their own. Check the price before picking a register — it is the fastest
+  signal you have, and it takes one look at the PDP.
+
 ## 7. Character-led variant
 
 Default editorial-flow is **product-led**: the piece is the subject and a body appears only
 as a scale cue in E03. **Character-led** makes a person the through-line — they are in
 every panel, and the reel is about someone wearing the piece rather than about the piece.
 That is a different film, and it changes four things.
+
+### Stage A must be shot character-led too
+
+**Decide product-led vs character-led before Stage A, not after.** A product-led moodboard
+is four still lifes. It carries ground, palette and light — and nothing else. Point a
+character-led Stage B at it and it cannot tell you the wardrobe, the hair, the styling
+register, or how the light falls on skin, which is most of what the quadrant anchor exists
+to transfer.
+
+Observed directly: a run that opened product-led and switched to character-led after Stage A
+had to re-roll the board. The fix is a subject line with a person in it and an explicit
+instruction that all four quadrants vary the *styling and lighting of a person wearing the
+piece*, not the piece alone. At `medium` this costs ~$0.05, so re-roll without hesitation
+the moment the flow changes — do not try to salvage a still-life board by describing the
+person in prose downstream. That is exactly the "assert the style instead of discovering
+it" failure the gate exists to prevent.
+
+Corollary worth using deliberately: a character-led board can be written so its four
+quadrants are the **four beats** of the intended film rather than four interchangeable
+treatments. The board then doubles as a story check before any panel is generated, and it
+costs the same.
 
 ### The risk moves
 
@@ -395,6 +497,41 @@ static object.
     clean run: 6 images + 1 video                    ≈ $2.44
     realistic, with casting + drift re-rolls         ≈ $2.90–3.20
 
+## 7a. When the cut comes back dead
+
+The most common note on a technically clean editorial run is that it feels lifeless. That is
+usually not a craft failure — every rule was followed — but the accumulated effect of three
+defaults, all of which are fixable without leaving the flow.
+
+**One person, doing nothing, is not a film.** Both panel rhythms put a single figure through
+four beats of stillness. Restraint is the register, but restraint plus no event is just
+absence. Give the reel something that *happens*: an object changing hands, a clasp closing,
+a gesture completing. A four-beat arc with a turn in it reads as slow cinema; four beautiful
+holds read as a screensaver.
+
+**Add the second person as hands and forearm only.** This is the cheap way to put a
+relationship on screen. Crop at the elbow, name the sleeve, and state explicitly that the
+face is *never* in frame — not partly, not blurred in the background. HR-3c then still has
+exactly one identity to lock, so you get a two-hander without a second character sheet and
+without a second drift risk across four independent generations. It works, and it is far
+safer than casting a second face for two beats.
+
+**Check whether the light is doing it.** A cool single-window north daylight is austere by
+construction — it is a museum light. If the brief wants warmth, move the light lock rather
+than fighting it in the grade: a low late-afternoon sun from camera left with long soft leaf
+shadows costs nothing, satisfies HR-1 identically (one named source, one ground), and
+changes the temperature of the whole film. On a run that read cold, this was most of it.
+
+**And let the face change.** An unsmiling subject across all four panels is a deliberate
+editorial choice that reads as flat everywhere else. Write the expression arc into the
+panels the same way you write the camera: what it starts as, what it becomes. "A smile
+opening from closed" is a direction; "she smiles" is not.
+
+Note the boundary: none of this makes an editorial reel into an ad creative. It fixes a
+brand film that isn't landing. If the ask was for performance creative — a hook, a CTA, an
+offer — the register is wrong at the root and the answer is `adcreative-flow.md`, not these
+four fixes.
+
 ## 7b. Product fidelity — two rules learned the expensive way
 
 **Describe construction, never a motif name.** On the trinity-pendant run, the prompt said
@@ -437,9 +574,15 @@ is no seed, so a re-render is a different take, not a retry.
 
 - **Tail freeze (HR-10).** Asking for "the last 1.3 seconds freeze completely" produced
   continuous motion right to the final frame — measured mean frame-to-frame delta stayed
-  ~4–6 across the last 1.5s, i.e. no freeze at all. Do it in the edit: hold a chosen frame
-  over the tail and keep the original audio bed. One ffmpeg concat, free, and you get to
-  pick *which* frame holds, which the model would never have given you.
+  ~4–6 across the last 1.5s, i.e. no freeze at all. A later run measured 11–20 on the same
+  instruction, so it does not degrade gracefully either. Do it in the edit: hold a chosen
+  frame over the tail and keep the original audio bed. One ffmpeg concat, free.
+
+  **Choose the hold frame, don't take the default.** Sample four candidates either side of
+  the cut point and look at them together before picking. You are selecting the last thing
+  the viewer sees — you want the fullest expression, the product unobstructed by a hand,
+  and no mid-blink. Picking well is the whole reason this step is better done in post than
+  prompted, and it costs one extra ffmpeg call.
 - **On-screen text (HR-2).** Don't ask for it at 720p. Composite in the edit where you
   control cap-height.
 - **Exact shot timings.** The four shots arrive in the right order with the right content,
@@ -447,8 +590,15 @@ is no seed, so a re-render is a different take, not a retry.
 
 What it *does* honour reliably: shot order and composition from per-shot references,
 identity across shots when a character sheet is bound, product form when an anchor is
-bound and described by construction, one consistent light, and the audio brief including
-the bans.
+bound and described by construction, one consistent light, the audio brief including the
+bans, **the frame-rate and shutter direction** (24fps / 180-degree shutter genuinely
+suppresses the sped-up look), **per-shot lens and travel-distance specs**, **separately
+written performer beats**, and **"a face never in frame"** for a cropped second person.
+
+One liberty seen: on a macro beat it simplified a pearl-and-gold chain to a plain cable
+link while rendering the pendant correctly. Anchoring and construction-description reduce
+this but do not eliminate it at macro scale, and with no seed there is no retry — only a
+different take.
 
 **Check the tail before delivering.** Frame-delta over the last second is a two-line
 script and catches this in seconds:

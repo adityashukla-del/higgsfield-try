@@ -89,7 +89,14 @@ type used once, and always *match cuts on a physical event* — never cross-fade
 briefed as a **positive list followed by explicit bans**, because these models will
 otherwise reach for stock music.
 
-Render **2 variants** so there's something to choose between.
+Render **2 variants** so there's something to choose between — or **1** when the board is
+already approved and you're rendering a known-good storyboard rather than exploring. Where
+the model has no seed, a second variant is a different take, not a safety net, so the case
+for two is choice rather than insurance.
+
+**Text, logo, CTA and price are never baked into a generation.** They change per market and
+per test while the render does not, and these models render type badly at delivery
+resolution. Carry them as panel `text` values and composite in post.
 
 ## Rules that hold across both flows
 
@@ -116,6 +123,25 @@ repeated in every panel's `content`. Without it the panels drift apart.
 only (P01/P03/P05 at six panels, E01/E03 at four), so the reel breathes. Copy is a couple
 of words or two clipped sentences, all-caps. Never a full sentence, never a feature claim,
 never a price.
+
+**Spend cheaply on the disposable stages.** Moodboards and contact sheets are judgement
+artifacts — you are reading style and composition, not detail — so run them at `medium` and
+keep `high` for the stills the video actually inherits. And generate independent stills in
+**parallel**: they share anchors and a preamble but nothing else, so coherence comes from
+the shared references rather than from generation order.
+
+**Decide the flow variant before Stage A, not after.** The moodboard is the style anchor
+every later stage reads, so it has to be shot for the film you're actually making — a
+still-life board cannot carry wardrobe, styling or how light falls on skin, and pointing a
+character-led Stage B at one means re-rolling. At `medium` a re-roll is trivial; salvaging
+by describing the missing half in prose downstream is exactly the "assert the style instead
+of discovering it" failure the gate exists to prevent.
+
+**Name the move, then specify it.** A move name gets you the shape of the camera and
+nothing else. Attach a lens, a mount and a travel distance to every named move, state a
+global standard once (frame rate, shutter, mount discipline, maximum travel per shot), and
+write the **performer's** beat as a separate sentence from the camera's. Collapsing the two
+reliably produces a camera that performs and a subject who drifts.
 
 **Log the hard rules you actually applied.** `hard_rules_applied` is an audit trail written
 at the end of a run, not an input. Cite only rules the run really enforced — the HR set
