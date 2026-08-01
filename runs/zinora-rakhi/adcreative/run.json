@@ -343,6 +343,15 @@
       "Pearls render slightly larger in the UGC frame; zoom-check product fidelity (AR-11) before the video spend.",
       "She reads a touch older; identity still holds but verify across all four beats (AR-12)."
     ],
-    "status": "PENDING USER DECISION on rebuilding all four beats in the UGC register"
+    "status": "PENDING USER DECISION on rebuilding all four beats in the UGC register",
+    "environment_round_2": {
+      "note": "Both the ordinary-room UGC frame and the documentary frame were rejected \u2014 the brief is urban modern homes. The anti-polish rules were kept verbatim and only the environment changed, on the principle that the realism came from the camera and the skin, not from the room being modest.",
+      "tested": "Same face-hook beat in two contemporary urban Indian apartment settings. See urban_test.png \u2014 left the original ordinary room, middle URB_liv living room, right URB_bed bedroom.",
+      "URB_liv": "High-floor flat, sliding glass balcony door as the only source, city high-rises blown out beyond it, off-white walls, grey fabric sofa, monstera, framed prints, ceiling fan, wall AC. Lived-in via laptop and half-finished chai on the coffee table, cushions out of place, charger cable, slippers at frame edge.",
+      "URB_bed": "Modern bedroom and dressing area, sheer-curtained window blown out, bedside lamp still on for mixed white balance, rumpled duvet, dresser clutter. Works, but reads more selfie-like and the unmade bed is oddly intimate for a Rakhi gifting ad.",
+      "recommendation": "URB_liv \u2014 aspirational and modern while still a home rather than a showroom, and the realism survives the upgrade.",
+      "defect_found": "AR-11 DRIFT: the chain rendered as a plain pearl strand in all three UGC frames. The real product alternates small oval gold links with the pearls. Cause: the anti-polish register block grew long and the construction language lost weight against it. Fix on rebuild \u2014 move the product description AFTER the register block and re-negate the motif explicitly. This is the \u00a77b failure mode recurring in a new place: a long prompt dilutes an anchor just as a motif name overrides one.",
+      "status": "PENDING CONFIRMATION of URB_liv before rebuilding all four beats"
+    }
   }
 }
