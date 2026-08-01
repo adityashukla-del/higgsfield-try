@@ -115,13 +115,26 @@ set are **banned here** — they read as ad-tech, not editorial.
 
 ## 3. Stage C — Omni Flash reference-to-video
 
-Endpoint `google/gemini-omni-flash/reference-to-video`. Verified capabilities:
-duration 3–10s (default 8 — **must be set explicitly to 10**), 720p, 16:9 or 9:16, up to
-10 reference images with inline role tags, accepts audio and video refs too, and returns
-**native synchronised audio** in the delivered file.
+Endpoint `google/gemini-omni-flash/reference-to-video`, on fal. Schema confirmed against
+fal's OpenAPI (`https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=<id>`):
 
-- **Refs:** the four B2 stills, role-tagged in shot order. Add a fifth ref only for a
-  material/texture swatch if the ground needs locking.
+```
+required: prompt, image_urls
+  prompt        string   — bind refs inline with <IMAGE_REF_0> tags, numbering from 0
+  image_urls    array    — minItems 1, maxItems 10
+  duration      integer  — DEFAULT 8, range 3–10; set 10 explicitly
+  aspect_ratio  enum     — '16:9' | '9:16' only, default '16:9'
+```
+
+There is **no `resolution`, `negative_prompt` or `seed` parameter.** Output is 720p and
+carries native synchronised audio. Two consequences worth planning around: you cannot
+steer negatively, so everything HR-8 bans has to be handled as positive direction in the
+prompt; and there is no seed, so runs are not reproducible — when a take is good, keep the
+file, because you cannot regenerate it.
+
+- **Refs:** the four B2 stills, in shot order, bound in the prompt as `<IMAGE_REF_0>`
+  through `<IMAGE_REF_3>`. Add a fifth ref only for a material/texture swatch if the
+  ground needs locking. Safety filters run on input images and output.
 - **Transitions:** `panels − 1` = **3**, still match cuts, never fades (HR-6):
 
       EDITORIAL MATCH-ON-FORM   (E01→E02)
@@ -161,14 +174,35 @@ HR-7 and HR-8 are a matched pair — add authored imperfection, subtract machine
 
 ## 5. Cost model
 
-Omni Flash bills in **dollars per second**, not Higgsfield credits — the highMD credit
-table does not apply.
+Two ways to run this. On **Higgsfield**, stages A/B cost credits and only Stage C is
+dollars. Run it **entirely on fal** (`openai/gpt-image-2` + the Omni Flash endpoint) and
+the whole thing is dollars — that's the version costed here, since it's the one you can
+price exactly.
 
-    Stage A  gpt_image_2 moodboard        7 credits
-    Stage B  board + 4 stills          ~5 × 7 = 35 credits  (contact sheet + 4 standalone)
-    Stage C  2 variants × 10s × ~$0.13/s      ≈ $2.60
-    ----------------------------------------------------
-    ≈ 42 Higgsfield credits + ≈ $2.60
+fal's published rates: gpt-image-2 bills image output tokens at **$30/1M** (quality
+defaults to `high`), text input at $5/1M; Omni Flash reference-to-video is
+**~$0.13/second** of 720p.
+
+    Stage A   moodboard, 1536×1024 high      ~6,240 tok   ≈ $0.19
+    Stage B   contact sheet 1536×1024 high   ~6,240 tok   ≈ $0.19
+              4 stills 1024×1536 high        ~24,960 tok  ≈ $0.75
+              text input across A+B                       ≈ $0.02
+    Stage C   2 variants × 10s × $0.13/s                  ≈ $2.60
+    ---------------------------------------------------------------
+    full run                                              ≈ $3.75
+
+Useful marginals: one extra video variant **+$1.30**; re-rolling only the four B2 stills
+**+$0.75**; a single-variant run **≈ $2.45**.
+
+**Cheap win:** set `quality: "medium"` on Stage A. The moodboard is disposable — you are
+judging style direction, not detail — and medium cuts it from ~$0.19 to ~$0.05. Keep
+`high` on the B2 stills, since those are the video's references and their detail is what
+Stage C inherits.
+
+Treat the image figures as ±20%: gpt-image-2 is alpha on fal and its per-size token counts
+aren't published, so these are derived from the documented token *rate* using the
+gpt-image-1 size table. Video is the firm number. The run lands in the **$3.2–4.5** band,
+and the fixed $2.60 of video dominates.
 
 Note the inversion: in highMD, video was ~95% of cost, which is what justified the cheap
 gates. Here video is nearly free, so **the gates now exist purely for style control, not
@@ -181,11 +215,16 @@ output is only as art-directed as B2.
   shows. Mitigations: shoot 9:16 so the pixel budget goes to the vertical, keep E02's
   subject large in frame, and plan an upscale pass if print/OOH is downstream.
 - **Duration default is 8s** — set `duration: 10` explicitly or lose a panel.
-- **Cost figure is ~$0.13/s from third-party pricing pages**, and fal's live rate plus
-  input-token billing may differ. Confirm before a large batch.
-- I could not load fal's API schema page directly (HTTP 429), so exact parameter *names*
-  (`reference_images` vs `image_urls`, tag syntax, whether `negative_prompt`/`seed` exist)
-  are unconfirmed. Read the endpoint's own API docs before the first call.
+- **No seed, no negative prompt.** Runs aren't reproducible and you can't steer away from
+  something — keep good takes, and express HR-8's bans as positive direction instead.
+- **gpt-image-2 is alpha on fal** and its per-size token counts aren't published, so the
+  image half of the cost model is a ±20% estimate derived from the token rate. Video is firm.
+- **The register block in §0 is tuned to bridal heritage.** For contemporary or
+  mass-market pieces (plated metal, cubic zirconia, sub-₹1000) the kundan/polki/banarasi
+  vocabulary is actively wrong and collides with HR-4 CRAFT-TRUTH — you'd be rendering
+  costume jewellery as heirloom goldwork. Swap in a contemporary-minimal register
+  (lime plaster and concrete, linen and cotton, flat daylight, honest CZ sparkle rather
+  than uncut-stone depth) and keep every hard rule as-is.
 
 ## 7. Run order
 
